@@ -1745,9 +1745,15 @@ const firebaseConfig={
   appId:"1:586398420425:web:a2f1d0e8b0dd11d8fe2c18",
   measurementId:"G-G0XJC8K0VV"
 };
-const firebaseState={user:null,ready:false,failed:false};
-const fb={user:null,uid:null,pseudo:'',grade:'Joueur',mimineBonusApplied:false};
-let authLib=null, db=null, cineStarted=false, loggingIn=false;
+/* ======================= COMPTES DIRECTS (Firestore + session local) ======================= */
+const STAFF={
+  nirrox:{pass:'Giuliano2013',grade:'Admin'},
+  plarx:{pass:'Jibier',grade:'Admin'},
+  mimine:{pass:'Mimine.19',grade:'Admin / Développeur'}
+};
+const firebaseState={ready:false,failed:false};
+const fb={user:null,pseudo:'',grade:'Joueur',mimineBonusApplied:false};
+let db=null, cineStarted=false, loggingIn=false, loggingOut=false;
 
 function showLoginError(msg){ const m=$('loginMsg'); if(m) m.textContent=msg||''; }
 function setBusy(on){ const ps=[$('bSignIn'),$('bSignUp')]; ps.forEach(b=>{ if(!b) return; b.disabled=!!on; b.style.opacity=on?'.55':'1'; b.style.pointerEvents=on?'none':'auto'; }); }
@@ -1759,61 +1765,44 @@ function computeGrade(pseudo){
   if(key==='mimine') return 'Admin / Développeur';
   return 'Joueur';
 }
-function gradeBadgeClass(g){
-  if(g==='Admin') return 'g-admin';
-  if(g==='Admin / Développeur') return 'g-dev';
-  return 'g-joueur';
-}
+function gradeBadgeClass(g){ if(g==='Admin') return 'g-admin'; if(g==='Admin / Développeur') return 'g-dev'; return 'g-joueur'; }
 function renderProfileHeader(){
   const bar=$('profileBar'), ps=$('pPseudo'), gr=$('pGrade');
   if(!bar) return;
-  if(!firebaseState.user){ bar.style.display='none'; return; }
+  if(!fb.pseudo){ bar.style.display='none'; return; }
   bar.style.display='flex';
-  ps.textContent=fb.pseudo||'Joueur';
+  ps.textContent=fb.pseudo;
   gr.textContent='['+fb.grade.toUpperCase()+']';
   gr.className='grade '+gradeBadgeClass(fb.grade);
 }
-function mapAuthError(err){
-  const code=err&&err.code?String(err.code):'';
-  if(code.indexOf('user-not-found')===0||code.indexOf('wrong-password')===0||code.indexOf('invalid-credential')===0||code.indexOf('invalid-email')===0) return 'Pseudo ou mot de passe incorrect';
-  if(code==='auth/email-already-in-use') return 'Ce pseudo est déjà pris';
-  if(code==='auth/weak-password') return 'Mot de passe trop faible (6 caractères minimum)';
-  if(code==='auth/too-many-requests') return 'Trop de tentatives. Réessaie plus tard.';
-  if(code==='auth/network-request-failed') return 'Connexion Internet indisponible — réessaie.';
-  if(code==='auth/user-disabled') return 'Ce compte a été désactivé';
-  if(code==='auth/requires-recent-login') return 'Sécurité requise — reconnecte-toi';
-  return 'Connexion impossible — réessaie.';
+
+/* --- Sessions et profils locaux --- */
+function loadSession(){ try{ var raw=localStorage.getItem('northRush.session'); if(!raw) return null; var s=JSON.parse(raw); if(!s||!s.pseudo) return null; return s; }catch(e){ return null; } }
+function saveSession(){ try{ if(!fb.pseudo) return; localStorage.setItem('northRush.session',JSON.stringify({pseudo:fb.pseudo,grade:fb.grade,ts:Date.now()})); }catch(e){} }
+function clearSession(){ try{ localStorage.removeItem('northRush.session'); }catch(e){} }
+function readLocalProfile(pseudo){ try{ var raw=localStorage.getItem('northRush.profile.'+pseudo.toLowerCase()); if(!raw) return null; var d=JSON.parse(raw); if(!d||typeof d!=='object') return null; return d; }catch(e){ return null; } }
+function writeLocalProfile(pseudo,data){ try{ localStorage.setItem('northRush.profile.'+pseudo.toLowerCase(),JSON.stringify(Object.assign({},data))); }catch(e){} }
+
+/* --- Firestore (timeout 2 s) --- */
+function callFirestore(op){
+  return Promise.race([Promise.resolve().then(op),new Promise(function(_,rej){ setTimeout(function(){ rej(new Error('timeout')); },2000); })]);
+}
+async function getDoc(pseudo){
+  if(!db) return null;
+  try{
+    const snap=await callFirestore(function(){ return db.collection('players').doc(pseudo.toLowerCase()).get(); });
+    if(snap.exists&&snap.data()) return Object.assign({},snap.data());
+    return null;
+  }catch(e){ return null; }
+}
+async function writeDoc(pseudo,data,merge){
+  if(!db) return false;
+  try{ await callFirestore(function(){ return db.collection('players').doc(pseudo.toLowerCase()).set(data,{merge:!!merge}); }); return true; }catch(e){ return false; }
 }
 
-/* Sauvegarde Cloud de toutes les données du joueur */
-function saveProfileCloud(){
-  const uid=firebaseState.user&&firebaseState.user.uid;
-  if(!(uid&&db)) return Promise.resolve(false);
-  const data={pseudo:fb.pseudo||'',grade:fb.grade||'Joueur',coins:save.coins,bestScore:save.best,bestNoCoinMs:save.bestTime,xp:save.bpXp,unlockedSkins:save.skins.slice(0,50),equippedSkin:save.skin,infiniteUntil:save.infiniteUntil};
-  if(fb.mimineBonusApplied) data.mimineBonusApplied=true;
-  return db.collection('users').doc(uid).set(data,{merge:true}).then(()=>true).catch(e=>{ console.warn('Cloud sync:',e); return false; });
-}
-
-/* Attribution automatique des grades + Mimine (15 jours de pièces infinies) */
-async function ensureUserProfile(user){
-  const pseudo=String(user.displayName||'').trim();
-  if(!validatePseudo(pseudo)) return {ok:false,error:'Profil introuvable — connecte-toi en utilisant ton pseudo initial.'};
-  const grade=computeGrade(pseudo);
-  const ref=db.collection('users').doc(user.uid);
-  const snap=await ref.get();
-  const existed=snap.exists;
-  const beforeApplied=existed&&snap.data().mimineBonusApplied===true;
-  const isMimine=pseudo.toLowerCase()==='mimine';
-  let data=existed?Object.assign({},snap.data()):null;
-  if(!existed){
-    data={pseudo:pseudo,grade:grade,coins:save.coins,bestScore:save.best,bestNoCoinMs:save.bestTime,xp:save.bpXp,
-      unlockedSkins:save.skins.slice(),equippedSkin:save.skin,infiniteUntil:save.infiniteUntil};
-  }
-  data.pseudo=pseudo; data.grade=grade;
-  if(isMimine&&!beforeApplied){ data.infiniteUntil=Date.now()+INF_MS; data.mimineBonusApplied=true; }
-  if(!existed) await ref.set(data);
-  else await ref.set({pseudo:pseudo,grade:grade,infiniteUntil:data.infiniteUntil,mimineBonusApplied:data.mimineBonusApplied===true},{merge:true});
-  save.pseudo=pseudo; save.grade=grade;
+/* Applique les données du profil au jeu local */
+function applyProfileData(data,pseudo){
+  save.pseudo=pseudo; save.grade=data.grade||'Joueur';
   if(typeof data.coins==='number') save.coins=data.coins;
   if(typeof data.bestScore==='number') save.best=data.bestScore;
   if(typeof data.bestNoCoinMs==='number') save.bestTime=data.bestNoCoinMs;
@@ -1822,25 +1811,82 @@ async function ensureUserProfile(user){
   if(!save.skins.length) save.skins=['elf'];
   if(data.equippedSkin && save.skins.indexOf(data.equippedSkin)>=0) save.skin=data.equippedSkin;
   if(typeof data.infiniteUntil==='number') save.infiniteUntil=data.infiniteUntil;
-  const mimineApplied=isMimine&&!beforeApplied;
-  fb.pseudo=pseudo; fb.grade=grade; fb.uid=user.uid;
-  fb.mimineBonusApplied=isMimine&&(beforeApplied||mimineApplied);
-  return {ok:true,pseudo:pseudo,grade:grade,mimineApplied:mimineApplied};
-}
-
-async function onAuthSuccess(user){
-  if(!user) return null;
-  var r=await ensureUserProfile(user);
-  if(!r.ok) return r;
-  firebaseState.user=user; fb.user=user;
+  else save.infiniteUntil=0;
   applySkin(skinById(save.skin));
   persist();
+}
+
+function applySessionEnter(pseudo,grade,data,mimineApplied){
+  fb.pseudo=pseudo; fb.grade=grade;
+  fb.mimineBonusApplied=(data&&data.mimineBonusApplied===true)||mimineApplied===true;
+  firebaseState.user={pseudo:pseudo}; fb.user=firebaseState.user;
+  applyProfileData(data,pseudo);
+  saveSession();
   renderProfileHeader(); refreshMenu();
-  if(r.mimineApplied) toast('⚡ PIÈCES INFINIES DÉBLOQUÉES — 15 JOURS');
   showScreen(null);
   if(!cineStarted){ cineStarted=true; if(game.ready) startCinematic(); }
   else showScreen('menu');
-  return r;
+  if(mimineApplied) toast('⚡ PIÈCES INFINIES DÉBLOQUÉES — 15 JOURS');
+}
+
+/* Mimine : active une seule fois les 15 jours de pièces infinies */
+function maybeApplyMimineBonus(data,pseudo){
+  if(pseudo.toLowerCase()!=='mimine') return {data:data,mimineApplied:false};
+  if(data.mimineBonusApplied) return {data:data,mimineApplied:false};
+  var d=Object.assign({},data);
+  d.infiniteUntil=Date.now()+INF_MS; d.mimineBonusApplied=true;
+  writeLocalProfile(pseudo,d);
+  writeDoc(pseudo,{infiniteUntil:d.infiniteUntil,mimineBonusApplied:true},true).catch(function(){});
+  return {data:d,mimineApplied:true};
+}
+
+/* --- Connexion des comptes staff (immédiat, sans contrôle Cloud) --- */
+async function staffLogin(pseudo,pw){
+  pseudo=pseudo.toLowerCase();
+  var staff=STAFF[pseudo];
+  if(!staff) return {ok:false,error:'Pseudo ou mot de passe incorrect'};
+  if(pw!==staff.pass) return {ok:false,error:'Mot de passe incorrect pour ce compte staff'};
+  var doc=await getDoc(pseudo);                                                          // hydratation Firestore (max 2 s)
+  var local=readLocalProfile(pseudo);
+  var data=Object.assign({pseudo:pseudo,grade:staff.grade,coins:0,bestScore:0,bestNoCoinMs:0,xp:0,unlockedSkins:['elf'],equippedSkin:'elf',infiniteUntil:0,mimineBonusApplied:false},local||{},doc||{});
+  data.pseudo=pseudo; data.grade=staff.grade;                                             // grade forcé par le staff
+  var r=maybeApplyMimineBonus(data,pseudo);
+  writeLocalProfile(pseudo,r.data);
+  writeDoc(pseudo,{pseudo:pseudo,grade:r.data.grade,coins:r.data.coins,bestScore:r.data.bestScore,bestNoCoinMs:r.data.bestNoCoinMs,xp:r.data.xp,unlockedSkins:r.data.unlockedSkins,equippedSkin:r.data.equippedSkin,infiniteUntil:r.data.infiniteUntil,mimineBonusApplied:r.data.mimineBonusApplied===true},true).catch(function(){});
+  return {ok:true,data:r.data,mimineApplied:r.mimineApplied};
+}
+
+/* --- Connexion / inscription des joueurs normaux --- */
+async function normalSignIn(pseudo,pw){
+  pseudo=pseudo.toLowerCase();
+  var data=await getDoc(pseudo);
+  if(data){
+    if((data.password||'')!==pw) return {ok:false,error:'Pseudo ou mot de passe incorrect'};
+    writeLocalProfile(pseudo,data);
+    return {ok:true,data:data};
+  }
+  var local=readLocalProfile(pseudo);
+  if(local&&local.password===pw) return {ok:true,data:local};
+  return {ok:false,error:'Pseudo ou mot de passe incorrect'};
+}
+async function normalSignUp(pseudo,pw){
+  pseudo=pseudo.toLowerCase();
+  var data=await getDoc(pseudo);
+  if(data) return {ok:false,error:'Ce pseudo est déjà pris'};
+  var local=readLocalProfile(pseudo);
+  if(local) return {ok:false,error:'Ce pseudo est déjà pris'};
+  var d={pseudo:pseudo,grade:'Joueur',password:pw,coins:0,bestScore:0,bestNoCoinMs:0,xp:0,unlockedSkins:['elf'],equippedSkin:'elf',infiniteUntil:0,mimineBonusApplied:false};
+  writeLocalProfile(pseudo,d);
+  writeDoc(pseudo,d,false).catch(function(){});
+  return {ok:true,data:d};
+}
+
+/* Sauvegarde Cloud de toutes les données du joueur (aucun mot de passe) */
+function saveProfileCloud(){
+  if(!db||!fb.pseudo) return Promise.resolve(false);
+  var lc=fb.pseudo.toLowerCase();
+  var data={pseudo:lc,grade:fb.grade||'Joueur',coins:save.coins,bestScore:save.best,bestNoCoinMs:save.bestTime,xp:save.bpXp,unlockedSkins:save.skins.slice(0,50),equippedSkin:save.skin,infiniteUntil:save.infiniteUntil,mimineBonusApplied:fb.mimineBonusApplied===true};
+  return callFirestore(function(){ return db.collection('players').doc(lc).set(data,{merge:true}); }).then(()=>true).catch(()=>false);
 }
 
 async function authAction(mode){
@@ -1849,25 +1895,20 @@ async function authAction(mode){
   showLoginError('');
   if(!validatePseudo(pseudo)){ showLoginError('Pseudo invalide — 3 à 20 caractères (lettres, chiffres, - et _)'); return; }
   if(pw.length<6){ showLoginError('Mot de passe trop faible (6 caractères minimum)'); return; }
-  if(!authLib||!db){ showLoginError('Chargement des services Firebase…'); return; }
   Snd.init(); Snd.resume();
   loggingIn=true; setBusy(true);
-  var email=pseudo+'@northrush.game';
+  var lc=pseudo.toLowerCase();
+  var staff=STAFF[lc];
+  var r=null;
   try{
-    if(mode==='signin'){
-      await authLib.signInWithEmailAndPassword(email,pw);  // l'listener onAuthStateChanged ouvre le profil
-    } else {
-      var cred=await authLib.createUserWithEmailAndPassword(email,pw);
-      if(cred.user&&cred.user.updateProfile) await cred.user.updateProfile({displayName:pseudo}).catch(function(){});
-    }
-  }catch(err){
-    showLoginError(mapAuthError(err));
-  }finally{
-    loggingIn=false; setBusy(false);
-  }
+    if(staff) r=await staffLogin(lc,pw);
+    else if(mode==='signin') r=await normalSignIn(lc,pw);
+    else r=await normalSignUp(lc,pw);
+  }catch(e){ console.warn('login:',e); r={ok:false,error:'Connexion impossible — réessaie.'}; }
+  loggingIn=false; setBusy(false);
+  if(!r||!r.ok){ showLoginError((r&&r.error)||'Connexion impossible'); return; }
+  applySessionEnter(lc,staff?staff.grade:'Joueur',r.data,r.mimineApplied===true);
 }
-
-var loggingOut=false, lastHandledUser=null;
 
 async function logout(){
   if(loggingOut) return; loggingOut=true; setBusy(true);
@@ -1875,11 +1916,10 @@ async function logout(){
     if(ui.modal) closeModal();
     if(game.state!=='menu' && game.state!=='over') toMenu();
     await saveProfileCloud();
+    clearSession();
     Snd.stopMusic();
-    if(authLib) await authLib.signOut();
   }catch(e){ console.warn('Déconnexion:',e); }
-  firebaseState.user=null; fb.user=null; fb.uid=null; fb.mimineBonusApplied=false;
-  lastHandledUser=null;
+  firebaseState.user=null; fb.user=null; fb.pseudo=''; fb.grade='Joueur'; fb.mimineBonusApplied=false;
   save.pseudo=''; save.grade='Joueur';
   el.hud.classList.remove('show');
   $('inPassword').value='';
@@ -1890,43 +1930,50 @@ async function logout(){
   loggingOut=false; setBusy(false);
 }
 
+/* Restauration de session au démarrage (localStorage + affichage instantané) */
+function restoreSession(){
+  var s=loadSession();
+  if(!s||!s.pseudo||!validatePseudo(s.pseudo)){ showScreen('login'); refreshMenu(); return; }
+  var lc=s.pseudo.toLowerCase();
+  var staff=STAFF[lc];
+  var grade=staff?staff.grade:computeGrade(lc);
+  showScreen(null);
+  var local=readLocalProfile(lc);
+  if(!local){ showScreen('login'); clearSession(); refreshMenu(); return; }
+  var d=Object.assign({pseudo:lc,grade:grade,coins:0,bestScore:0,bestNoCoinMs:0,xp:0,unlockedSkins:['elf'],equippedSkin:'elf',infiniteUntil:0,mimineBonusApplied:false},local);
+  d.pseudo=lc; d.grade=grade;
+  var r=maybeApplyMimineBonus(d,lc);
+  applySessionEnter(lc,grade,r.data,r.mimineApplied===true);
+}
+
 function initFirebase(){
   if(window.__firebaseStarted) return;
   window.__firebaseStarted=true;
   try{
     if(!window.firebase||!firebase.app) throw new Error('SDK Firebase indisponible (app-compat manquant)');
     if(!firebase.apps||!firebase.apps.length) firebase.initializeApp(firebaseConfig);
-    authLib=firebase.auth();
     db=firebase.firestore();
     try{ db.settings({ignoreUndefinedProperties:true}); }catch(e){}
+    firebaseState.ready=true;
   }catch(err){
     console.error('Firebase non initialisé:',err);
     firebaseState.failed=true;
-    showLoginError('Connexion Firebase indisponible — vérifie ta connexion Internet et recharge la page.');
-    return;
+    db=null;
   }
-  firebaseState.ready=true;
-  authLib.onAuthStateChanged(function(user){
-    if(!user) return;
-    if(lastHandledUser===user.uid) return;                 // dédoublonne (onAuthSuccess self-call)
-    lastHandledUser=user.uid;
-    onAuthSuccess(user).catch(function(e){ console.error(e); });
-  });
-  bind($('bSignIn'),function(){ authAction('signin'); });
-  bind($('bSignUp'),function(){ authAction('signup'); });
-  bind($('bLogout'),function(){ logout(); });
-  $('loginForm').addEventListener('submit',function(e){ e.preventDefault(); authAction('signin'); });
-  refreshMenu();
 }
 
 /* ---------- Démarrage ---------- */
+bind($('bSignIn'),function(){ authAction('signin'); });
+bind($('bSignUp'),function(){ authAction('signup'); });
+bind($('bLogout'),function(){ logout(); });
+$('loginForm').addEventListener('submit',function(e){ e.preventDefault(); authAction('signin'); });
 refreshMenu();
-showScreen('login');                                              // connexion obligatoire dès le chargement
+restoreSession();
 window.__startNorthRush=function(){
   try{ if(!window.THREE) throw new Error('THREE manquant'); initEngine(); }
-  catch(err){ console.error(err); var b=$('boot'); if(b) b.style.display='none'; showLoginError('Le moteur 3D n\'a pas pu se charger — vérifie ta connexion puis recharge la page.'); }
+  catch(err){ console.error(err); var b=$('boot'); if(b) b.style.display='none'; showScreen('login'); showLoginError('Le moteur 3D n\'a pas pu se charger — vérifie ta connexion puis recharge la page.'); }
 };
-window.__northRushFail=function(){ var b=$('boot'); if(b) b.style.display='none'; showLoginError('Three.js n\'a pas pu être chargé — vérifie ta connexion Internet puis recharge la page.'); };
+window.__northRushFail=function(){ var b=$('boot'); if(b) b.style.display='none'; showScreen('login'); showLoginError('Three.js n\'a pas pu être chargé — vérifie ta connexion Internet puis recharge la page.'); };
 window.__initFirebase=function(){ initFirebase(); };
 })();
 </script>
@@ -1946,11 +1993,10 @@ window.__initFirebase=function(){ initFirebase(); };
 })();
 </script>
 <script>
-/* Firebase compat : Authentication + Firestore (CDN) */
+/* Firebase compat : Firestore uniquement (CDN) */
 (function(){
   var urls=[
     'https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js',
-    'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js',
     'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js'
   ];
   var pending=urls.length;
