@@ -1623,10 +1623,11 @@ function closeModal(){ ui.modal=null; $('shop').classList.remove('show'); $('pas
 
 /* ---------- Déroulement d'une partie ---------- */
 function startGame(){
+  if(document.activeElement) document.activeElement.blur();
+  window.focus();
   Snd.init();                                                        // audio activé dès le premier clic sur « Jouer »
   if(!game.ready){ toast('Moteur 3D en cours de chargement…'); return; }
   if(cine.active) endCinematic();                                       // interrompt la cinématique si elle tourne encore
-  if(document.activeElement&&document.activeElement.blur) document.activeElement.blur();
   if(!game.settled) settle();
   closeModal(); showScreen(null); clearWorld(); resetPlayer(); resetChunks(); trail.hist.length=0;
   Object.assign(game,{state:'play',noCoin:!!save.noCoin,speed:SPEED0,dist:0,score:0,coins:0,time:0,shake:0,slowT:0,pat:0,dieT:0,combo:0,comboT:0,nextMile:500,lastKind:'',settled:false,result:null});
@@ -1725,53 +1726,54 @@ bind($('bRestart'),startGame); bind($('bQuit'),toMenu);
 bind($('bAgain'),startGame);
 bind($('oShop'),()=>openModal('shop')); bind($('oPass'),()=>openModal('pass')); bind($('oMenu'),toMenu);
 /* Déverrouillage audio (iOS exige touchend / click) */
-['touchend','click','keydown'].forEach(ev=>window.addEventListener(ev,()=>Snd.resume(),{passive:true}));
+['touchend','click'].forEach(ev=>window.addEventListener(ev,()=>Snd.resume(),{passive:true}));
 
 /* =====================================================================
-   CORRECTION 2 : ZQSD + flèches (e.key ET e.code) + tactile
+   Clavier : un seul écouteur en capture pour le jeu et les raccourcis
    ===================================================================== */
-window.addEventListener('keydown',function(e){
-  const k=(e.key||'').toLowerCase(), c=e.code||'';
-  /* Cinématique d'ouverture : Entrée / Espace / Échap / P passe la cinématique */
+function handleKeyDown(e){
+  const key=(e.key||'').toLowerCase(), code=e.code||'';
+  Snd.resume();
+  if(e.repeat){ if(game.state==='play') e.preventDefault(); return; }
+
   if(cine.active){
-    if(e.repeat) return;
-    if(k==='enter'||k===' '||c==='Space'||k==='escape'||k==='p'){ e.preventDefault(); endCinematic(); }
+    if(key==='enter'||key===' '||code==='Space'||key==='escape'||key==='p'){ e.preventDefault(); endCinematic(); }
     return;
   }
-  if(e.repeat){                                                                          // ignore les répétitions automatiques
-    if(game.state==='play') e.preventDefault();
+
+  const isPlaying=game.state==='play';
+  if(!isPlaying){
+    const target=e.target;
+    if(target&&(target.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
+    if(key==='m'){ toggleMute(); return; }
+    if(key==='h'){ toggleDebug(); return; }
+    if(ui.modal){ if(key==='escape') closeModal(); return; }
+    const go=key==='enter'||key===' '||code==='Space';
+    const onBtn=document.activeElement&&document.activeElement.tagName==='BUTTON';
+    if(onBtn&&go) return;
+    if(game.state==='menu'){ if(go&&$('menu').classList.contains('show')){ e.preventDefault(); startGame(); } return; }
+    if(game.state==='over'){ if((key==='enter'||key==='r')&&performance.now()-ui.overAt>450) startGame(); else if(key==='escape') toMenu(); return; }
+    if(game.state==='pause'){ if(key==='p'||key==='escape'||go){ if(go) e.preventDefault(); resumeGame(); } else if(key==='r') startGame(); }
     return;
   }
-  const onBtn=document.activeElement&&document.activeElement.tagName==='BUTTON';
-  let act=null;
-  if(k==='q'||k==='a'||k==='arrowleft'||c==='KeyA') act='left';                           // strictement exclusif
-  else if(k==='d'||k==='arrowright'||c==='KeyD') act='right';
-  else if(k==='z'||k==='w'||k==='arrowup'||k===' '||k==='spacebar'||c==='KeyW'||c==='Space') act='jump';
-  else if(k==='s'||k==='arrowdown'||c==='KeyS') act='slide';
-  if(game.state==='play'){
-    if(act){ e.preventDefault();                                                          // pas de défilement de page
-      if(act==='left') moveLane(-1);                                                       // if / else if exclusifs
-      else if(act==='right') moveLane(1);
-      else if(act==='jump') jump();
-      else slide();                                                                        // glissade : reste sur la voie courante, JAMAIS de changement de voie
-      return;
-    }
-    if(k==='p'||k==='escape'){ pauseGame(); return; }
-    if(k==='h'){ toggleDebug(); return; }
-    if(k==='m'){ toggleMute(); return; }
-    return; // plus AUCUN raccourci de triche : la visualisation des hitbox (H) n'est pas un cheat
+
+  if(key==='a'||key==='q'||code==='KeyA'||code==='KeyQ'||key==='arrowleft'||code==='ArrowLeft'){
+    e.preventDefault(); moveLane(-1);
+  }else if(key==='d'||code==='KeyD'||key==='arrowright'||code==='ArrowRight'){
+    e.preventDefault(); moveLane(1);
+  }else if(key==='z'||key==='w'||code==='KeyW'||code==='KeyZ'||key==='arrowup'||code==='ArrowUp'||key===' '||key==='spacebar'||code==='Space'){
+    e.preventDefault(); jump();
+  }else if(key==='s'||code==='KeyS'||key==='arrowdown'||code==='ArrowDown'){
+    e.preventDefault(); slide();
+  }else if(key==='p'||key==='escape'){
+    pauseGame();
+  }else if(key==='h'){
+    toggleDebug();
+  }else if(key==='m'){
+    toggleMute();
   }
-  if(act&&!ui.modal&&!(onBtn&&(k===' '||c==='Space'))) e.preventDefault();
-  if(k==='m'){ toggleMute(); return; }
-  if(k==='h'){ toggleDebug(); return; }
-  if(ui.modal){ if(k==='escape') closeModal(); return; }
-  const go=(k==='enter'||k===' '||c==='Space');
-  if(onBtn&&go) return;                                                    // le bouton focalisé gère lui-même Entrée/Espace
-  if(game.state==='menu'){ if(go) startGame(); return; }
-  if(game.state==='over'){ if((k==='enter'||k==='r')&&performance.now()-ui.overAt>450) startGame(); else if(k==='escape') toMenu(); return; }
-  if(game.state==='pause'){ if(k==='p'||k==='escape'||go) resumeGame(); else if(k==='r') startGame(); return; }
-});
-window.addEventListener('keyup',function(e){ if(game.state==='play'&&((e.key===' ')||e.code==='Space')) e.preventDefault(); });
+}
+document.addEventListener('keydown',handleKeyDown,true);
 
 /* Swipe tactile & souris (le canvas étant en pointer-events:none, on écoute la fenêtre)
    touchend uniquement, seuil 35px, if/else if exclusifs — une glissade ne change JAMAIS de voie */
