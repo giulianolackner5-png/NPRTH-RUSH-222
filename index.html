@@ -154,6 +154,108 @@ table.sc tr.me td{background:rgba(255,210,63,.16);color:#fff}
 .toast{background:rgba(5,12,24,.95);border:2px solid var(--cy);border-radius:999px;padding:10px 18px;font-weight:800;font-size:14px;animation:tin .25s both;max-width:92vw}
 @keyframes tin{from{opacity:0;transform:translateY(12px)}}
 @media (prefers-reduced-motion:reduce){.logo,.btn.big,.newrec,#mega .rays{animation:none}}
+
+/* ============================ GLASSMORPHISM GIVRÉ ============================ */
+.screen{background:linear-gradient(180deg,rgba(10,23,42,.60),rgba(5,12,24,.78));backdrop-filter:blur(16px) saturate(1.35);-webkit-backdrop-filter:blur(16px) saturate(1.35);-webkit-overflow-scrolling:touch}
+.panel{background:rgba(10,22,40,.66);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-top:2px solid rgba(150,205,255,.35);box-shadow:0 -14px 60px rgba(0,0,0,.45)}
+.wrap{gap:13px}
+.logo .a{background:linear-gradient(180deg,#ffffff,#c4e2ff 55%,#5ab3ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 1px rgba(20,60,110,.45)) drop-shadow(0 0 24px rgba(120,190,255,.35))}
+.logo .b{background:linear-gradient(180deg,#ffe37a,#ffb020 45%,#e63946);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 1px rgba(60,16,12,.5)) drop-shadow(0 0 22px rgba(255,176,32,.42))}
+.btn{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:2px solid rgba(150,205,255,.38);background:linear-gradient(180deg,rgba(33,64,112,.72),rgba(17,38,70,.74));box-shadow:0 5px 0 rgba(3,10,22,.55),0 0 18px rgba(90,169,255,.16),inset 0 1px 0 rgba(255,255,255,.16);transition:transform .16s ease,box-shadow .16s ease,filter .18s ease,border-color .18s ease}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.14);box-shadow:0 7px 0 rgba(3,10,22,.55),0 0 26px rgba(140,200,255,.32),inset 0 1px 0 rgba(255,255,255,.22)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(3,10,22,.55)}
+.btn:focus-visible{outline:3px solid var(--cy);outline-offset:3px}
+.btn.primary{background:linear-gradient(180deg,#ff6572,#d81e2c);border-color:rgba(6,19,36,.35);box-shadow:0 6px 0 #7d0a12,0 0 30px rgba(230,57,70,.45),inset 0 1px 0 rgba(255,255,255,.3)}
+.btn.primary:hover{box-shadow:0 8px 0 #7d0a12,0 0 36px rgba(230,57,70,.6),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn.gold{background:linear-gradient(180deg,#ffe97d,#f0a800);color:#402400;border-color:rgba(60,38,4,.4);box-shadow:0 5px 0 #8a5a00,0 0 24px rgba(255,210,63,.38),inset 0 1px 0 rgba(255,255,255,.55)}
+.btn.ghost{background:rgba(18,36,66,.45);border-color:rgba(150,205,255,.28);box-shadow:0 0 14px rgba(80,150,220,.12)}
+.btn.ok{box-shadow:0 4px 0 #14693a,0 0 22px rgba(47,191,113,.35)}
+.wallet{background:rgba(8,19,36,.58);border-color:rgba(150,205,255,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 0 16px rgba(90,169,255,.15)}
+.inf{background:linear-gradient(90deg,#ff5fa2,#ffd23f,#5dff9b,#22e6ff,#a45bff,#ff5fa2);background-size:300% 100%}
+.help{color:#c3d8f2}
+.box{background:rgba(15,34,63,.66);backdrop-filter:blur(18px) saturate(1.35);-webkit-backdrop-filter:blur(18px) saturate(1.35);border:2px solid rgba(150,205,255,.35);box-shadow:0 24px 80px rgba(0,0,0,.6),0 0 40px rgba(90,169,255,.18),inset 0 1px 0 rgba(255,255,255,.2)}
+.card{background:linear-gradient(180deg,rgba(26,50,90,.66),rgba(13,28,52,.68));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:2px solid rgba(150,205,255,.3);box-shadow:0 0 16px rgba(70,160,255,.16),inset 0 1px 0 rgba(255,255,255,.16);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 22px rgba(90,169,255,.3)}
+.card.eq{border-color:rgba(64,255,170,.75);box-shadow:0 0 26px rgba(64,255,170,.35)}
+.card.gx{background:linear-gradient(160deg,rgba(42,20,99,.6),rgba(12,42,82,.66) 60%,rgba(6,58,74,.66));border-color:rgba(164,91,255,.6)}
+.cn{text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.cd{color:#a9c4e8}
+.tab{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:14px;background:rgba(30,54,94,.45);color:#b9d3ee;border:2px solid rgba(150,205,255,.22);transition:all .18s ease}
+.tab:hover{border-color:rgba(180,220,255,.5);color:#e8f2ff}
+.tab.on{background:#eef6ff;color:#0b192c;border-color:#fff;box-shadow:0 0 18px rgba(200,230,255,.5)}
+.x{background:linear-gradient(180deg,#ff6572,#c01f2b);border:2px solid rgba(255,140,150,.6);box-shadow:0 4px 0 #7d0a12,0 0 20px rgba(230,57,70,.4);backdrop-filter:blur(8px)}
+.xpbar{background:rgba(150,205,255,.16);border:1px solid rgba(150,205,255,.22)}
+.xpbar i{background:linear-gradient(90deg,#3ea6ff,#8fd0ff,#ffd23f);box-shadow:0 0 12px rgba(90,190,255,.6)}
+.xpwrap .xpl{color:#cfe2ff}
+table.sc td{border-bottom:1px solid rgba(150,205,255,.16)}
+.hint{color:#a9c4e8}
+#hScore{text-shadow:0 0 28px rgba(56,189,248,.7),0 3px 0 #0a2a45,0 6px 16px rgba(0,0,0,.6)}
+#hudNormal{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);background:rgba(8,18,34,.4);border:2px solid rgba(150,205,255,.22);border-radius:16px;padding:10px 14px;box-shadow:0 0 22px rgba(90,169,255,.15)}
+#hMult{background:linear-gradient(180deg,#ffe37a,#f0a800);color:#402400;border-radius:8px;padding:1px 9px;box-shadow:0 0 14px rgba(255,210,63,.5)}
+#hCoinBox{background:rgba(8,18,34,.5);border:2px solid rgba(150,205,255,.3);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 0 18px rgba(90,169,255,.18)}
+.ib{background:rgba(8,18,34,.5);border:2px solid rgba(150,205,255,.3);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .14s ease,filter .14s ease}
+.ib:hover{filter:brightness(1.2)}
+.ib:active{transform:scale(.94)}
+#hMag{background:rgba(8,18,34,.5);border:2px solid rgba(150,205,255,.3);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#hudTimer{background:linear-gradient(180deg,rgba(8,20,38,.55),rgba(5,12,24,.35));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:2px solid rgba(150,205,255,.28);border-radius:18px;padding:4px 22px;box-shadow:0 0 30px rgba(34,230,255,.25)}
+#tip{background:rgba(8,18,34,.5);border:1px solid rgba(150,205,255,.25);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:999px;padding:7px 16px}
+.toast{background:rgba(8,18,34,.72);border:2px solid rgba(150,205,255,.5);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 8px 30px rgba(0,0,0,.5),0 0 20px rgba(90,169,255,.2)}
+#mega .mt{filter:drop-shadow(0 6px 0 rgba(0,0,0,.55)) drop-shadow(0 0 34px rgba(255,210,63,.75))}
+
+/* ============================ CINÉMATIQUE D'OUVERTURE ============================ */
+#cine{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .65s ease;background:radial-gradient(ellipse at 50% 62%,rgba(4,10,20,.15),rgba(2,7,16,.58));z-index:12}
+#cine.show{opacity:1;visibility:visible}
+#cineText{text-align:center;opacity:0;transform:scale(.82) translateY(18px);transition:opacity .85s ease,transform .85s cubic-bezier(.2,1.1,.3,1);pointer-events:none;padding:0 14px}
+#cineText.go{opacity:1;transform:none}
+#cineText .over{display:block;font-family:var(--fb);font-weight:800;letter-spacing:.42em;font-size:clamp(12px,2.4vmin,18px);color:#bfe6ff;text-shadow:0 0 22px rgba(120,200,255,.85),0 2px 10px rgba(0,0,0,.7)}
+#cineText h1{font-family:var(--ft);font-style:italic;font-size:clamp(58px,15.5vmin,150px);line-height:.88;margin:8px 0 0;letter-spacing:.01em;background:linear-gradient(180deg,#ffffff 0%,#bde3ff 38%,#38bdf8 62%,#0ea5e9 76%,#ffd23f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 5px 0 rgba(8,34,62,.6)) drop-shadow(0 0 34px rgba(56,189,248,.85)) drop-shadow(0 14px 26px rgba(0,0,0,.55))}
+#cineText .sub{font-family:var(--fb);font-weight:700;font-size:clamp(13px,2.2vmin,17px);color:#ffe9a8;letter-spacing:.12em;text-shadow:0 0 18px rgba(255,210,63,.7),0 2px 6px rgba(0,0,0,.7);margin-top:10px}
+#bSkip{position:absolute;right:16px;bottom:max(18px,env(safe-area-inset-bottom));pointer-events:auto;font-size:13px;min-height:38px;padding:8px 14px;background:rgba(10,22,40,.55);border-color:rgba(150,205,255,.3);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#d6e8ff;opacity:.9}
+#bEnter{position:absolute;left:50%;bottom:max(86px,env(safe-area-inset-bottom));transform:translateX(-50%);pointer-events:auto;display:none;font-size:clamp(18px,4vmin,24px);min-width:min(320px,86vw)}
+#boot{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;z-index:11;pointer-events:none;font-family:var(--ft);font-style:italic;color:#cfe2ff;font-size:clamp(20px,4.6vmin,30px);letter-spacing:.08em;text-shadow:0 0 20px rgba(56,189,248,.55)}
+#boot .b{width:52px;height:52px;border-radius:50%;border:5px solid rgba(150,205,255,.25);border-top-color:#ffd23f;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ============================ JOURNAL DE MISE À JOUR ============================ */
+#patch h2{color:var(--gold)}
+#patch #patchHead{display:inline-block;background:linear-gradient(90deg,#ff5fa2,#ffd23f,#5dff9b,#22e6ff,#a45bff,#ff5fa2);background-size:300% 100%;animation:rainbow 3s linear infinite;color:#1a0633;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:900;letter-spacing:.06em;box-shadow:0 0 18px rgba(255,210,63,.35)}
+#patchList{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.patchEntry{background:rgba(18,38,70,.55);backdrop-filter:blur(12px) saturate(1.3);-webkit-backdrop-filter:blur(12px) saturate(1.3);border:2px solid rgba(150,205,255,.28);border-left:5px solid #ffd23f;border-radius:18px;padding:15px 16px 12px;text-align:left;box-shadow:0 0 18px rgba(90,169,255,.14),inset 0 1px 0 rgba(255,255,255,.13);transition:transform .2s ease,box-shadow .2s ease}
+.patchEntry:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(0,0,0,.4),0 0 22px rgba(90,169,255,.25)}
+.patchEntry.current{border-left-color:#4dffa3;box-shadow:0 0 26px rgba(77,255,163,.26),inset 0 1px 0 rgba(255,255,255,.16)}
+.patchH{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin-bottom:9px}
+.patchV{font-family:var(--ft);font-size:26px;letter-spacing:.03em;color:var(--gold);transform:rotate(-3deg);text-shadow:0 2px 0 rgba(60,38,4,.7),0 0 18px rgba(255,210,63,.4)}
+.patchT{font-family:var(--fb);font-weight:800;font-size:15.5px;letter-spacing:.02em;text-transform:uppercase;flex:1;color:#eef6ff;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.patchBadge{font-size:11px;font-weight:900;letter-spacing:.12em;color:#06301c;background:linear-gradient(180deg,#b0ffd9,#4dffa3);padding:4px 11px;border-radius:999px;box-shadow:0 0 16px rgba(77,255,163,.55)}
+.patchEntry ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+.patchEntry li{position:relative;padding-left:22px;font-size:14px;line-height:1.5;color:#cfe2ff;text-align:left}
+.patchEntry li::before{content:'✦';position:absolute;left:0;top:0;color:#ffd23f}
+.patchEntry li b{color:#eef6ff;font-weight:800}
+
+/* ============================ CONNEXION ============================ */
+#login{z-index:12}
+.loginBox{max-width:430px;padding:28px 22px;gap:13px}
+.loginLogo{font-family:var(--ft);font-style:italic;line-height:.82;transform:rotate(-4deg);font-size:clamp(44px,12vmin,72px);letter-spacing:.02em;margin:2px 0 2px;display:flex;gap:.06em;justify-content:center;align-items:baseline}
+.loginLogo .a{color:#fff;text-shadow:0 3px 0 #9cc4f5,0 6px 0 #4f7fc0,0 12px 18px rgba(0,0,0,.5)}
+.loginLogo .b{color:var(--red);text-shadow:0 3px 0 var(--red2),0 6px 0 #5c0b0e,0 0 26px rgba(255,210,63,.55)}
+.loginLogo span{display:inline-block}
+.loginForm{display:flex;flex-direction:column;gap:12px;width:100%;max-width:380px;align-items:stretch;margin:0 auto}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:12px;font-weight:800;letter-spacing:.16em;color:#9fc1e6;text-align:left}
+.field input{width:100%;font:inherit;font-size:19px;font-weight:600;padding:13px 16px;border-radius:14px;background:rgba(5,12,24,.62);border:2px solid rgba(150,205,255,.32);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;outline:none;transition:border-color .18s ease,box-shadow .18s ease}
+.field input:focus{border-color:#22e6ff;box-shadow:0 0 22px rgba(34,230,255,.3)}
+.field input::placeholder{color:#5f7b9e;font-weight:500}
+.loginError{color:#ff9aa6;font-weight:800;min-height:20px;font-size:14px;text-align:center;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.loginBox .row .btn{min-height:52px;padding:12px 10px;font-size:17px}
+
+/* ============================ PROFIL / BADGES ============================ */
+.profile{display:flex;align-items:center;gap:10px;width:100%;max-width:420px;background:rgba(8,19,36,.55);backdrop-filter:blur(12px) saturate(1.3);-webkit-backdrop-filter:blur(12px) saturate(1.3);border:2px solid rgba(150,205,255,.32);border-radius:999px;padding:8px 10px 8px 18px;box-shadow:0 0 20px rgba(90,169,255,.16),inset 0 1px 0 rgba(255,255,255,.14);justify-content:space-between;margin-bottom:2px}
+.profile .p-pseudo{font-family:var(--ft);font-style:italic;font-size:clamp(18px,4.6vmin,26px);letter-spacing:.02em;color:#fff;text-shadow:0 2px 0 rgba(15,40,70,.6);flex:1;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grade{font-family:var(--ft);font-size:14px;letter-spacing:.05em;padding:5px 12px;border-radius:999px;border:2px solid;white-space:nowrap}
+.g-admin{background:linear-gradient(135deg,#e63946,#8a0d15);border-color:#ffd23f;color:#ffe9a8;box-shadow:0 0 18px rgba(255,210,63,.42);text-shadow:0 1px 0 #3a0b00}
+.g-dev{background:linear-gradient(135deg,#1a0b2e,#0a2740);border-color:#a45bff;color:#22e6ff;box-shadow:0 0 20px rgba(164,91,255,.8),0 0 12px rgba(34,230,255,.5);text-shadow:0 0 12px rgba(34,230,255,.9)}
+.g-joueur{background:linear-gradient(135deg,#0c2740,#1b5f8a);border-color:#7fd6ff;color:#e6f8ff;box-shadow:0 0 14px rgba(127,214,255,.4)}
+.profile #bLogout{font-size:13px;min-height:42px;padding:8px 14px;border-radius:12px}
 </style>
 </head>
 <body>
@@ -182,8 +284,13 @@ table.sc tr.me td{background:rgba(255,210,63,.16);color:#fff}
   <div id="flash"></div>
 
   <!-- ACCUEIL -->
-  <div id="menu" class="screen show">
+  <div id="menu" class="screen">
     <div class="wrap">
+      <div class="profile" id="profileBar" style="display:none">
+        <span class="p-pseudo" id="pPseudo">Joueur</span>
+        <span class="grade g-joueur" id="pGrade">[JOUEUR]</span>
+        <button id="bLogout" class="btn ghost">Déconnexion</button>
+      </div>
       <div class="logo"><span class="a">NORTH</span><span class="b">RUSH</span></div>
       <div class="tagline">Cours sur les rails enneigés · Surfe les toits des trains</div>
       <div class="records">
@@ -201,12 +308,38 @@ table.sc tr.me td{background:rgba(255,210,63,.16);color:#fff}
       </div>
       <div class="row">
         <button id="bMute" class="btn ghost">🔊 Son activé</button>
+        <button id="bPatch" class="btn ghost">📜 Mises à jour</button>
         <button id="bReset" class="btn ghost">Réinitialiser la sauvegarde</button>
       </div>
+      <button id="bHitbox" class="btn toggle" aria-pressed="false"><span>👁 Afficher Hitbox <small style="font-family:var(--fb);font-weight:700;text-transform:none;opacity:.75">· visualisation uniquement</small></span><b id="hitState">OFF</b></button>
       <div class="help">
         <kbd>Q</kbd>/<kbd>←</kbd> gauche · <kbd>D</kbd>/<kbd>→</kbd> droite · <kbd>Z</kbd>/<kbd>↑</kbd>/<kbd>Espace</kbd> sauter · <kbd>S</kbd>/<kbd>↓</kbd> glisser<br>
-        <kbd>P</kbd> pause · <kbd>H</kbd> debug hitbox · <kbd>M</kbd> son · 📱 swipe dans les 4 directions
+        <kbd>P</kbd> pause · <kbd>H</kbd> hitbox (visualisation) · <kbd>M</kbd> son · 📱 swipe dans les 4 directions
       </div>
+    </div>
+  </div>
+
+  <!-- ÉCRAN DE CONNEXION (obligationnel) -->
+  <div id="login" class="screen">
+    <div class="wrap box loginBox">
+      <div class="loginLogo"><span class="a">NORTH</span><span class="b">RUSH</span></div>
+      <div class="tagline">Connexion obligatoire</div>
+      <form id="loginForm" class="loginForm" autocomplete="on" novalidate>
+        <div class="field">
+          <label for="inPseudo">Pseudo</label>
+          <input id="inPseudo" type="text" autocomplete="username" maxlength="20" placeholder="Ex: Nirrox" spellcheck="false" autocapitalize="none">
+        </div>
+        <div class="field">
+          <label for="inPassword">Mot de passe</label>
+          <input id="inPassword" type="password" autocomplete="current-password" maxlength="60" placeholder="6 caractères minimum">
+        </div>
+        <div class="row">
+          <button type="submit" id="bSignIn" class="btn primary">Se connecter</button>
+          <button type="button" id="bSignUp" class="btn gold">Créer un compte</button>
+        </div>
+        <div class="loginError" id="loginMsg"></div>
+      </form>
+      <div class="hint">Ton pseudo devient <b>pseudo@northrush.game</b></div>
     </div>
   </div>
 
@@ -240,6 +373,42 @@ table.sc tr.me td{background:rgba(255,210,63,.16);color:#fff}
         <div class="xpbar"><i id="pXpBar"></i></div>
       </div>
       <div class="grid" id="tiers"></div>
+    </div>
+  </div>
+
+  <!-- JOURNAL DE MISE À JOUR -->
+  <div id="patch" class="screen panel">
+    <div class="mhead">
+      <h2>📜 MISE À JOUR</h2>
+      <span class="inf" id="patchHead">VERSION ACTUELLE · v1.2</span>
+      <button class="x" id="bPatchClose" aria-label="Fermer le journal de mise à jour">✕</button>
+    </div>
+    <div class="mbody">
+      <div id="patchList">
+        <div class="patchEntry current">
+          <div class="patchH"><span class="patchV">v1.2</span><span class="patchT">Cinématique, Esthétique &amp; Équilibrage</span><span class="patchBadge">ACTUEL</span></div>
+          <ul>
+            <li>Ajout de la cinématique d'introduction 3D avec voix off « Bienvenue sur North Rush ».</li>
+            <li>Refonte visuelle des menus (effet verre givré) et amélioration des lumières 3D.</li>
+            <li>Correction du bug de glissade (slide) qui déviait vers la droite.</li>
+            <li>Suppression des commandes de triche et maintien de l'outil de visualisation des hitbox.</li>
+          </ul>
+        </div>
+        <div class="patchEntry">
+          <div class="patchH"><span class="patchV">v1.1</span><span class="patchT">Ambiance Polaire &amp; Patterns</span></div>
+          <ul>
+            <li>Ajout des vrais patterns de pièces façon Subway Surfers (arcs de saut, diagonales, toits de trains).</li>
+            <li>Ajout du Père Noël volant dans le ciel et des aurores boréales animées.</li>
+          </ul>
+        </div>
+        <div class="patchEntry">
+          <div class="patchH"><span class="patchV">v1.0</span><span class="patchT">Lancement de NORTH RUSH</span></div>
+          <ul>
+            <li>Course infinie 3D sur thème de Noël avec vrais trains et contrôles ZQSD.</li>
+            <li>Mode No Coin 100% chronométré, Boutique avec skins Moddés « Galaxy » et Passe de Combat.</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -278,6 +447,14 @@ table.sc tr.me td{background:rgba(255,210,63,.16);color:#fff}
     </div>
   </div>
 
+  <!-- CINÉMATIQUE D'OUVERTURE (au chargement, avant le menu) -->
+  <div id="cine">
+    <div id="cineText"><span class="over">BIENVENUE SUR</span><h1>NORTH RUSH</h1><div class="sub">HO HO HO · TOUS LES RAILS NOUS ATTENDENT</div></div>
+    <button id="bSkip" class="btn ghost">Passer →</button>
+    <button id="bEnter" class="btn big primary">Entrer dans NORTH RUSH</button>
+  </div>
+  <!-- CHARGEMENT DU MOTEUR -->
+  <div id="boot"><div class="b"></div><span>CHARGEMENT DU MOTEUR 3D…</span></div>
   <div id="mega"><div class="rays"></div><div><div class="mt">MÉGA DROP !</div><div class="ms" id="megaSub">PIÈCES INFINIES PENDANT 15 JOURS !</div></div></div>
   <div id="toasts"></div>
 </div>
@@ -391,6 +568,12 @@ const Snd=(()=>{
   }
   return {
     init, resume,
+    isBlocked(){ try{ return !(ac&&ac.state==='running'); }catch(e){ return true; } },
+    jingle(){ if(!ac) return; const notes=[72,76,79,84,88,84,79,88,91,96], t0=ac.currentTime+0.06;
+      notes.forEach((n,i)=>{ const f=440*Math.pow(2,(n-69)/12), t=t0+i*0.105;
+        tone('triangle',f,0,0.22,0.20,0,sfxG,t); tone('sine',f*2,0,0.18,0.06,0,sfxG,t); noise(0.06,0.10,'highpass',7000,0,0,sfxG,t); });
+      const ths=[0.03,0.255,0.5,0.72,1.1]; ths.forEach(t=>noise(0.07,0.09,'highpass',8500,0,0,sfxG,t0+t));   // grelots de traîneau
+      [72,64,76].forEach(n=>tone('sine',440*Math.pow(2,(n-69)/12),0,1.1,0.05,0,sfxG,t0+notes.length*0.105)); },
     setMute(m){ if(ac) master.gain.setTargetAtTime(m?0:0.75,ac.currentTime,0.02); },
     startMusic(){ if(!ac) return; musicOn=true; idx=0; mBeat=0; nextT=ac.currentTime+0.08; musG.gain.cancelScheduledValues(ac.currentTime); musG.gain.setTargetAtTime(0.55,ac.currentTime,0.25); if(!timer) timer=setInterval(sched,60); },
     stopMusic(){ musicOn=false; if(ac) musG.gain.setTargetAtTime(0.0001,ac.currentTime,0.08); },
@@ -423,6 +606,47 @@ let obstacles=[], coins=[], pickups=[];
 let genD=0, nextPowerD=0;
 const megaCoin={active:false,x:0,y:1.4,d:0};
 const ui={modal:null,tab:'noel',overAt:0,resetArm:0};
+/* ---------- CINÉMATIQUE D'OUVERTURE (avant le menu) ---------- */
+const cine={active:false,t:0,dur:4.0};
+function speakFR(text){
+  try{ if(!('speechSynthesis' in window)) return false;
+    const synth=window.speechSynthesis; synth.cancel();
+    const u=new SpeechSynthesisUtterance(text); u.lang='fr-FR'; u.rate=0.94; u.pitch=1; u.volume=1;
+    try{ const v=synth.getVoices().find(v=>/^fr/i.test(v.lang||'')); if(v) u.voice=v; }catch(e){}
+    synth.speak(u); return true;
+  }catch(e){ return false; }
+}
+function playVoiceAndJingle(){ Snd.jingle(); speakFR('Bienvenue sur North Rush !'); }
+function startCinematic(){
+  if(cine.active) return; cine.active=true; cine.t=0; cine.dur=4.0;
+  var boot=$('boot'); if(boot) boot.style.display='none';
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('show'));   // menu masqué pendant la cinématique
+  const c=$('cine'); c.classList.remove('show'); void c.offsetWidth; c.classList.add('show');
+  const t=$('cineText'); t.classList.remove('go'); void t.offsetWidth;
+  setTimeout(()=>{ if(cine.active) t.classList.add('go'); },180);
+  const blocked=Snd.isBlocked();                                                            // navigateur bloque l'audio auto ?
+  $('bEnter').style.display=blocked?'inline-flex':'none';
+  speakFR('Bienvenue sur North Rush !');                                                       // voix française dès le lancement
+  if(!blocked) Snd.jingle();
+}
+function endCinematic(){
+  if(!cine.active) return; cine.active=false;
+  $('cine').classList.remove('show');
+  if(santa){ santa.active=false; santa.g.visible=false; santa.timer=rand(15,25); }
+  showScreen('menu'); refreshMenu(); Snd.resume();
+}
+function cineStep(dt){                                            // travelling depuis le ciel étoilé vers le personnage
+  cine.t+=dt; const p=Math.min(1,cine.t/cine.dur);
+  const e=p<0.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+  const zp=pl.d;
+  const x=12*(1-e), y=44+(CAM.h-44)*e, z=(zp+40)+((zp+CAM.back)-(zp+40))*e;
+  camera.position.set(x,y,z);
+  const tx=12*0.22*(1-e), ty=18*(1-e)+1.15*e, tz=(zp-95)*(1-e)+(zp-7)*e;
+  camera.lookAt(tx,ty,tz);
+  skyGroup.position.set(0,0,camera.position.z);
+  sun.position.set(-10,20,camera.position.z-18); sun.target.position.set(0,0,camera.position.z-34); sun.target.updateMatrixWorld();
+  if(cine.t>=cine.dur) endCinematic();
+}
 
 /* =====================================================================
    MOTEUR THREE.JS
@@ -487,8 +711,8 @@ function initEngine(){
   megaLight=new T.PointLight(0xffffff,0,22); scene.add(megaLight);
 
   TEX.dot=makeDotTex(); TEX.star=makeStarTex();
-  MAT.lam=new T.MeshLambertMaterial({vertexColors:true});
-  MAT.lamDS=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide});
+  MAT.lam=new T.MeshStandardMaterial({vertexColors:true,metalness:0.38,roughness:0.52});
+  MAT.lamDS=new T.MeshStandardMaterial({vertexColors:true,metalness:0.38,roughness:0.52,side:T.DoubleSide});
   MAT.bas=new T.MeshBasicMaterial({vertexColors:true});
   MAT.garA=new T.PointsMaterial({size:0.3,map:TEX.dot,vertexColors:true,transparent:true,depthWrite:false,blending:T.AdditiveBlending});
   MAT.garB=MAT.garA.clone();
@@ -503,6 +727,8 @@ function initEngine(){
   applySkin(skinById(save.skin));
   resize(); window.addEventListener('resize',resize); window.addEventListener('orientationchange',()=>setTimeout(resize,200));
   game.ready=true; $('loadMsg').textContent='';
+  var boot=$('boot'); if(boot) boot.style.display='none';
+  if(firebaseState.user && !cine.active) startCinematic();          // cinématique : seulement si déjà connecté
   requestAnimationFrame(frame);
 }
 function resize(){
@@ -524,6 +750,127 @@ function buildSky(){
     M.add(new T.ConeGeometry(r,h,7),0x14294a,x,h/2-6,z,0,rand(3),0);
     M.add(new T.ConeGeometry(r*0.34,h*0.34,7),0x5e7fae,x,h-6-h*0.17+0.5,z,0,0,0); }
   const mm=new T.Mesh(M.build(),new T.MeshBasicMaterial({vertexColors:true,fog:false})); skyGroup.add(mm);
+  buildAurora(); buildSanta();
+}
+
+/* ---------- Aurores boréales : 2 grands rubans ondulés (PlaneGeometry subdivisée), y = 24, z = -95 ---------- */
+let auroras=[];
+function buildAurora(){
+  const cA=new T.Color('#00ff88'), cB=new T.Color('#00e5ff'), cC=new T.Color('#b5179e');   // émeraude, cyan, violet
+  const defs=[{w:170,h:15,x:-14,ph:0,sx:72,sy:8},{w:140,h:12,x:26,ph:2.4,sx:60,sy:7}];
+  for(const d of defs){
+    const g=new T.PlaneGeometry(d.w,d.h,d.sx,d.sy);
+    g.setAttribute('color',new T.BufferAttribute(new Float32Array(g.attributes.position.count*3),3));
+    const base=new Float32Array(g.attributes.position.array);
+    const m=new T.Mesh(g,new T.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:0.45,blending:T.AdditiveBlending,side:T.DoubleSide,depthWrite:false,fog:false}));
+    m.position.set(d.x,24,-95); m.frustumCulled=false; skyGroup.add(m);
+    auroras.push({m,base,ph:d.ph,w:d.w,h:d.h,cA,cB,cC});
+  }
+}
+function updateAurora(t){
+  for(const a of auroras){
+    const pos=a.m.geometry.attributes.position.array, col=a.m.geometry.attributes.color.array, b=a.base;
+    for(let j=0;j<b.length;j+=3){
+      const x=b[j], y=b[j+1], u=x/a.w+0.5, v=y/a.h+0.5;                                    // u, v dans [0,1]
+      const w1=Math.sin(x*0.045+t*0.55+a.ph), w2=Math.sin(x*0.11-t*0.38+a.ph*1.7);
+      pos[j]=x+Math.sin(y*0.3+t*0.4+a.ph)*0.8;                                             // le rideau ondule doucement
+      pos[j+1]=y+w1*2.2+w2*0.9+Math.sin(t*0.3+a.ph)*1.2;
+      pos[j+2]=w1*4+w2*2.2;
+      const k=clamp(v+0.22*Math.sin(x*0.035+t*0.3+a.ph),0,1);                              // dégradé émeraude -> cyan -> violet
+      if(k<0.5) _c.copy(a.cA).lerp(a.cB,k*2); else _c.copy(a.cB).lerp(a.cC,(k-0.5)*2);
+      const ray=0.55+0.45*Math.sin(x*0.16-t*1.05+a.ph*3)*Math.sin(x*0.05+t*0.4);           // rayons verticaux qui scintillent
+      const f=Math.min(1,v*5)*Math.pow(Math.max(0,1-v),0.9)*1.6*Math.pow(Math.max(0,Math.sin(u*Math.PI)),0.7)*ray;
+      col[j]=_c.r*f; col[j+1]=_c.g*f; col[j+2]=_c.b*f;
+    }
+    a.m.geometry.attributes.position.needsUpdate=true; a.m.geometry.attributes.color.needsUpdate=true;
+  }
+}
+
+/* ---------- Père Noël volant : traîneau rouge et or tiré par 2 rennes, y = 15, loin devant ---------- */
+const SANTA_DIST=80;
+let santa=null;
+function buildSanta(){
+  const L=new GB(), B=new GB(), RED=0xd62839, GOLD=0xf5c542, BR=0x9b6a3f, BR2=0x6e4526, HORN=0xead7ae;
+  /* Traîneau (il avance vers +X) */
+  L.box(2.6,0.9,1.3,RED,-2.3,0.05,0);
+  L.box(0.35,1.5,1.3,RED,-3.5,0.55,0);                                                    // dossier
+  L.box(0.35,1.2,1.3,RED,-1.05,0.35,0,0,0,-0.45);                                          // avant recourbé
+  B.box(2.7,0.14,1.36,GOLD,-2.3,0.5,0); B.box(0.42,0.14,1.36,GOLD,-3.5,1.3,0);             // liserés dorés
+  for(const s of [-0.55,0.55]){
+    B.box(3.6,0.1,0.1,GOLD,-2.2,-0.75,s); B.box(0.1,0.7,0.1,GOLD,-0.38,-0.5,s,0,0,-0.7);   // patins dorés
+    L.box(0.08,0.4,0.08,GOLD,-3.1,-0.55,s); L.box(0.08,0.4,0.08,GOLD,-1.5,-0.55,s);
+  }
+  /* Père Noël et sa hotte */
+  L.box(0.75,0.8,0.75,RED,-2.2,0.9,0); L.box(0.78,0.14,0.78,0x1a1a1a,-2.2,0.62,0);
+  L.add(new T.SphereGeometry(0.3,10,8),0xffd2a6,-2.2,1.55,0);
+  L.box(0.42,0.3,0.5,0xffffff,-2.02,1.4,0);                                                // barbe
+  L.add(new T.CylinderGeometry(0.32,0.32,0.1,10),0xffffff,-2.2,1.76,0);
+  L.add(new T.ConeGeometry(0.28,0.6,10),RED,-2.3,2.08,0,0,0,0.35);
+  L.add(new T.SphereGeometry(0.1,8,6),0xffffff,-2.5,2.3,0);
+  L.box(0.2,0.6,0.2,RED,-1.85,1.0,0.45,0,0,-0.9);                                          // bras qui tient les rênes
+  L.add(new T.SphereGeometry(0.55,10,8),0x7a4a2a,-3.0,1.0,0,0,0,0,1,1.15,1);               // hotte
+  B.box(0.3,0.3,0.3,0x4fb3ff,-3.1,1.68,0.2); B.box(0.28,0.28,0.28,GOLD,-2.85,1.62,-0.25);  // cadeaux qui dépassent
+  /* 2 rennes stylisés avec leurs bois */
+  for(let i=0;i<2;i++){ const x=1.5+i*2.6;
+    L.box(1.3,0.6,0.5,BR,x,0,0);                                                           // corps
+    L.box(0.3,0.7,0.3,BR,x+0.6,0.45,0,0,0,-0.5);                                           // cou
+    L.box(0.5,0.34,0.32,BR,x+0.95,0.8,0);                                                  // tête
+    if(i===1) B.add(new T.SphereGeometry(0.11,8,6),0xff2a3a,x+1.23,0.78,0); else L.add(new T.SphereGeometry(0.08,8,6),0x2a1a10,x+1.22,0.78,0);   // nez (rouge pour le renne de tête)
+    for(const s of [-1,1]){
+      L.box(0.06,0.55,0.06,HORN,x+0.85,1.22,s*0.15,s*0.4,0,0);                             // bois
+      L.box(0.3,0.05,0.05,HORN,x+0.98,1.38,s*0.24,0,0,0.6); L.box(0.24,0.05,0.05,HORN,x+0.74,1.3,s*0.2,0,0,-0.6);
+      L.box(0.12,0.65,0.12,BR2,x+0.45,-0.5,s*0.16,0,0,0.5); L.box(0.12,0.65,0.12,BR2,x-0.45,-0.5,s*0.16,0,0,-0.5);   // pattes au galop
+    }
+    L.box(0.16,0.16,0.16,0xffffff,x-0.7,0.2,0);                                            // queue
+    L.box(0.14,0.64,0.54,RED,x+0.3,0,0); B.add(new T.SphereGeometry(0.08,8,6),GOLD,x+0.3,-0.36,0);   // harnais + grelot
+  }
+  for(const s of [-0.18,0.18]) B.box(5.7,0.04,0.04,GOLD,1.55,0.42,s);                      // rênes dorées
+  const g=new T.Group();
+  g.add(new T.Mesh(L.build(),new T.MeshLambertMaterial({vertexColors:true,fog:false,emissive:0x2a2a2a})));
+  g.add(new T.Mesh(B.build(),new T.MeshBasicMaterial({vertexColors:true,fog:false})));
+  g.scale.setScalar(1.5); g.visible=false; skyGroup.add(g);
+  /* Traînée de particules dorées scintillantes */
+  const N=170, pos=new Float32Array(N*3), col=new Float32Array(N*3), p=[];
+  for(let i=0;i<N;i++){ pos[i*3+1]=-999; p.push({x:0,y:-999,z:0,vx:0,vy:0,life:0,max:1,tw:0}); }
+  const tg=new T.BufferGeometry(); tg.setAttribute('position',new T.BufferAttribute(pos,3)); tg.setAttribute('color',new T.BufferAttribute(col,3));
+  const tp=new T.Points(tg,new T.PointsMaterial({size:1.4,map:TEX.star,vertexColors:true,transparent:true,depthWrite:false,blending:T.AdditiveBlending,fog:false}));
+  tp.frustumCulled=false; skyGroup.add(tp);
+  santa={g,tp,N,p,head:0,acc:0,active:false,timer:rand(4,7),t:0,x:0,X0:90,v:18,ph:0};
+}
+function updateSanta(dt){
+  const S=santa; if(!S) return;
+  if(cine.active){                                                                        // traversée contrôlée pendant la cinématique
+    const p=Math.min(1,cine.t/cine.dur);
+    S.active=true; S.g.visible=true; S.t+=dt;
+    S.x=-120+p*240;
+    const y=16+Math.sin(p*Math.PI*2.2)*1.7;
+    S.g.position.set(S.x,y,-SANTA_DIST); S.g.rotation.z=Math.cos(p*6.28)*0.09;
+    S.acc+=dt*95;
+    while(S.acc>=1){ S.acc-=1; const q=S.p[S.head]; S.head=(S.head+1)%S.N;
+      q.x=S.x-rand(5.4,7); q.y=y+rand(-0.7,1.3); q.z=-SANTA_DIST+rand(-0.9,0.9); q.vx=-rand(0.5,3); q.vy=-rand(0.3,2.2); q.life=q.max=rand(1.2,2.6); q.tw=rand(6.28); }
+  } else if(!S.active){
+    S.timer-=dt;
+    if(S.timer<=0){                                                                        // nouvelle traversée, de gauche à droite
+      S.active=true; S.t=0; S.ph=rand(6.28);
+      S.X0=(SANTA_DIST+CAM.back)*Math.tan(camera.fov*Math.PI/360)*camera.aspect*1.15+16;
+      S.x=-S.X0; S.v=2*S.X0/rand(9,12); S.g.visible=true;
+    }
+  } else {
+    S.t+=dt; S.x+=S.v*dt;
+    const y=15+Math.sin(S.t*1.5+S.ph)*1.4;                                                 // léger mouvement de vague verticale
+    S.g.position.set(S.x,y,-SANTA_DIST); S.g.rotation.z=Math.cos(S.t*1.5+S.ph)*0.1;
+    S.acc+=dt*70;
+    while(S.acc>=1){ S.acc-=1; const q=S.p[S.head]; S.head=(S.head+1)%S.N;
+      q.x=S.x-rand(5.4,7); q.y=y+rand(-0.7,1.3); q.z=-SANTA_DIST+rand(-0.9,0.9); q.vx=-rand(0.5,3); q.vy=-rand(0.3,2.2); q.life=q.max=rand(1.2,2.6); q.tw=rand(6.28); }
+    if(S.x>S.X0){ S.active=false; S.g.visible=false; S.timer=rand(15,25); }                // prochaine apparition dans 15 à 25 s
+  }
+  const pos=S.tp.geometry.attributes.position.array, col=S.tp.geometry.attributes.color.array, t=game.rt;
+  for(let i=0;i<S.N;i++){ const q=S.p[i], j=i*3;
+    if(q.life>0){ q.life-=dt; q.x+=q.vx*dt; q.y+=q.vy*dt;
+      const f=Math.max(0,q.life/q.max)*(0.5+0.5*Math.sin(t*18+q.tw));
+      pos[j]=q.x; pos[j+1]=q.life>0?q.y:-999; pos[j+2]=q.z; col[j]=f; col[j+1]=0.82*f; col[j+2]=0.3*f; }
+  }
+  S.tp.geometry.attributes.position.needsUpdate=true; S.tp.geometry.attributes.color.needsUpdate=true;
 }
 
 /* ---------- Décor : tronçons de voie recyclés (rails, traverses, sapins, chalets, lampadaires) ---------- */
@@ -674,7 +1021,7 @@ function clearWorld(){ obstacles.forEach(removeObs); obstacles.length=0; coins.l
 /* ---------- Pièces (InstancedMesh : 1 draw call) ---------- */
 function buildCoins(){
   const g=new T.CylinderGeometry(0.35,0.35,0.08,18); g.rotateX(Math.PI/2);
-  MAT.coin=new T.MeshLambertMaterial({color:0xffd23f,emissive:0xb8860b,emissiveIntensity:0.7});
+  MAT.coin=new T.MeshStandardMaterial({color:0xffd23f,emissive:0xb8860b,emissiveIntensity:1.05,metalness:0.9,roughness:0.18});
   coinMesh=new T.InstancedMesh(g,MAT.coin,MAXC); coinMesh.instanceMatrix.setUsage(T.DynamicDrawUsage); coinMesh.frustumCulled=false; coinMesh.count=0; scene.add(coinMesh);
 }
 function updateCoinMesh(){
@@ -734,9 +1081,10 @@ function buildPlayer(){
   /* Particules d'étoiles (skins Galaxy) */
   const n=44, pos=new Float32Array(n*3); P.orb=[]; for(let i=0;i<n;i++) P.orb.push({r:rand(0.5,1.0),y:rand(0.1,1.9),a:rand(6.28),s:rand(1.2,3.2)*(Math.random()<0.5?-1:1)});
   const sg=new T.BufferGeometry(); sg.setAttribute('position',new T.BufferAttribute(pos,3));
-  MAT.gStars=new T.PointsMaterial({size:0.3,map:TEX.star,color:0xbfe9ff,transparent:true,depthWrite:false,blending:T.AdditiveBlending});
+  MAT.gStars=new T.PointsMaterial({size:0.36,map:TEX.star,color:0xd9f2ff,transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:0.95});
   P.stars=new T.Points(sg,MAT.gStars); P.stars.frustumCulled=false; P.stars.visible=false; P.root.add(P.stars);
-  const aura=new T.Sprite(new T.SpriteMaterial({map:TEX.dot,color:0x8a4dff,transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:0.45})); aura.scale.set(2.6,3.2,1); aura.position.y=0.9; aura.visible=false; P.root.add(aura); P.aura=aura;
+  const aura=new T.Sprite(new T.SpriteMaterial({map:TEX.dot,color:0x8a4dff,transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:0.55})); aura.scale.set(3.4,4.1,1); aura.position.y=0.9; aura.visible=false; P.root.add(aura); P.aura=aura;
+  const halo2=new T.Sprite(new T.SpriteMaterial({map:TEX.dot,color:0x22e6ff,transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:0.4})); halo2.scale.set(2.2,2.6,1); halo2.position.y=0.85; halo2.visible=false; P.root.add(halo2); P.halo2=halo2;
   scene.add(P.root); PM=P;
 }
 let curSkin=SKINS[0];
@@ -745,7 +1093,7 @@ function applySkin(sk){
   const base=sk.galaxy?{torso:0x8a4dff,arms:0x22e6ff,legs:0x5b2bd6,head:0x1a1040,hat:0x22e6ff,trim:0xffffff,boots:0x22e6ff,scarf:0xff5fd2,belt:0x22e6ff}:sk;
   for(const k in m){ m[k].color.setHex(base[k]!==undefined?base[k]:0xffffff); m[k].emissive.setHex(0x000000); }
   PM.hat.visible=!sk.antlers; PM.antlers.visible=!!sk.antlers; PM.belt.visible=base.belt!==undefined; PM.scarf.visible=base.scarf!==undefined;
-  PM.stars.visible=!!sk.galaxy; PM.aura.visible=!!sk.galaxy; if(trail) trail.mesh.visible=!!sk.galaxy;
+  PM.stars.visible=!!sk.galaxy; PM.aura.visible=!!sk.galaxy; if(PM.halo2) PM.halo2.visible=!!sk.galaxy; if(trail) trail.mesh.visible=!!sk.galaxy;
 }
 function animGalaxy(t){
   const lv=curSkin.galaxy; if(!lv) return; const m=PM.m, keys=['torso','arms','legs','hat','boots','scarf','belt'];
@@ -753,8 +1101,9 @@ function animGalaxy(t){
   const hh=0.63+0.13*Math.sin(t*2+2); m.head.color.setHSL(hh,0.8,0.22); m.head.emissive.setHSL(hh,1,0.12); m.trim.emissive.setHSL(hh,1,0.35);
   const pos=PM.stars.geometry.attributes.position.array;
   for(let i=0;i<PM.orb.length;i++){ const o=PM.orb[i]; const a=o.a+t*o.s; pos[i*3]=Math.cos(a)*o.r; pos[i*3+1]=o.y+Math.sin(t*2+i)*0.12; pos[i*3+2]=Math.sin(a)*o.r; }
-  PM.stars.geometry.attributes.position.needsUpdate=true; MAT.gStars.color.setHSL(0.63-0.13*Math.sin(t*2),1,0.75); MAT.gStars.size=0.26+0.06*lv;
-  PM.aura.material.color.setHSL(hh,1,0.5);
+  PM.stars.geometry.attributes.position.needsUpdate=true; MAT.gStars.color.setHSL(0.63-0.13*Math.sin(t*2),1,0.78); MAT.gStars.size=0.34+0.07*lv; MAT.gStars.opacity=0.85+0.15*Math.sin(t*4);
+  PM.aura.material.color.setHSL(hh,1,0.5); PM.aura.material.opacity=0.5+0.15*Math.sin(t*3);
+  if(PM.halo2){ PM.halo2.material.color.setHSL(0.63+0.16*Math.sin(t*2.4+1.4),1,0.6); PM.halo2.material.opacity=0.32+0.14*Math.sin(t*3.7+2); PM.halo2.scale.set(2.2+Math.sin(t*2.2)*0.7,2.6+Math.sin(t*2.2)*0.8,1); }
 }
 /* Traînée lumineuse (ruban additif) */
 function buildTrail(){
@@ -833,9 +1182,27 @@ function updateParticles(dt){
 /* =====================================================================
    GÉNÉRATION PROCÉDURALE DU PARCOURS
    ===================================================================== */
-function addCoin(lane,y,d){ if(coins.length>=MAXC) return; coins.push({lane,x:lane*LANE_W,y,d,mag:false,ph:Math.random()*6.28}); }
-function coinLine(lane,d,n,y){ for(let i=0;i<n;i++) addCoin(lane,y||0.85,d+i*1.7); }
-function coinArc(lane,dc){ const sp=game.speed, TT=2*JUMP_V/GRAV, n=7; for(let i=0;i<n;i++){ const t=TT*(0.1+0.8*i/(n-1)); addCoin(lane,0.85+JUMP_V*t-GRAV*t*t/2,dc+(t-TT/2)*sp); } }
+function addCoin(lane,y,d,x){ if(coins.length>=MAXC) return; coins.push({lane,x:x===undefined?lane*LANE_W:x,y,d,mag:false,ph:Math.random()*6.28}); }
+
+/* ---------- MOTIFS DE PIÈCES PRÉDÉFINIS (style Subway Surfers), synchronisés avec les obstacles ----------
+   Les mêmes motifs servent en mode normal et en mode No Coin. En No Coin, `safeLane` désigne la voie
+   qui reste sans pièce pendant la séquence, pour qu'un passage existe toujours. */
+const COIN_DZ=2.5, COIN_Y=0.85, ARC_Y=[1.0,2.2,2.8,2.2,1.0];
+let safeLane=null;
+const coinOK=l=>safeLane===null||l!==safeLane;
+/* 1. Ligne droite classique : 5 à 7 pièces alignées au centre d'une voie, espacées de 2,5 en Z */
+function patLine(lane,d,n,y){ if(!coinOK(lane)) return; n=n||5+((Math.random()*3)|0); for(let i=0;i<n;i++) addCoin(lane,y||COIN_Y,d+i*COIN_DZ); }
+/* 2. Arc de saut : parabole de 5 pièces (y = 1.0, 2.2, 2.8, 2.2, 1.0) centrée sur une barrière basse.
+      L'écart en Z suit la vitesse courante pour épouser la trajectoire réelle du saut. */
+function patArc(lane,dc){ if(!coinOK(lane)) return; const step=clamp(game.speed*(2*JUMP_V/GRAV)*0.2,1.7,3.9); for(let i=0;i<5;i++) addCoin(lane,ARC_Y[i],dc+(i-2)*step); }
+/* 3. Diagonale de changement de voie : 5 pièces qui glissent progressivement d'une voie vers sa voisine */
+function patDiag(from,to,d,y){ if(!coinOK(from)||!coinOK(to)||Math.abs(from-to)!==1) return false;
+  for(let i=0;i<5;i++){ const lx=from+(to-from)*i/4; addCoin(Math.round(lx),y||COIN_Y,d+i*COIN_DZ,lx*LANE_W); } return true; }
+/* 4. Ligne de toit de train : 6 pièces sur le toit (y = 3.6), de l'avant à l'arrière */
+function patRoof(lane,d0,len){ if(!coinOK(lane)) return; for(let i=0;i<6;i++) addCoin(lane,TRAIN_H+0.6,d0+1.5+i*(len-3)/5); }
+/* 5. Slalom zig-zag : paires de pièces alternant rapidement entre deux voies voisines */
+function patSlalom(a,b,d,groups){ if(!coinOK(a)||!coinOK(b)) return 0; const hop=Math.max(4,game.speed*0.24); let z=d, last=d;
+  for(let g=0;g<groups;g++){ const ln=g%2?b:a; addCoin(ln,COIN_Y,z); addCoin(ln,COIN_Y,z+COIN_DZ); last=z+COIN_DZ; z+=COIN_DZ+hop; } return last-d; }
 function addPickup(lane,d){ const g=new T.Group(); const m=new T.Mesh(GEO.gift.L,MAT.lam); m.castShadow=true; g.add(m); g.add(new T.Mesh(GEO.gift.B,MAT.bas)); const sp=new T.Sprite(MAT.glow); sp.scale.set(2.6,2.6,1); g.add(sp); g.position.set(lane*LANE_W,1.0,-d); scene.add(g); pickups.push({lane,x:lane*LANE_W,y:1.0,d,mesh:g}); }
 
 function spawnPattern(){
@@ -850,58 +1217,66 @@ function spawnPattern(){
   switch(kind){
     case 'intro':
       addLow(0,z+5);
-      if(NC) coinLine(pick([-1,1]),z+1,6);                 // No Coin : un seul côté piégé, il reste toujours une voie sûre
-      else { coinArc(0,z+5); coinLine(-1,z,6); coinLine(1,z,6); }
+      if(NC) safeLane=pick([-1,1]);                        // No Coin : mêmes motifs, mais une voie reste toujours sans pièce
+      patArc(0,z+5); patLine(-1,z,5); patLine(1,z,5); len=12;
       break;
     case 'row': {
       const opts=df<0.25?['none','low','low','high']:['none','low','high','low','high'];
       const ty=[pick(opts),pick(opts),pick(opts)];
       if(df<0.6&&ty.indexOf('none')<0) ty[0]='none';
       if(ty[0]==='none'&&ty[1]==='none'&&ty[2]==='none') ty[1]='low';
+      if(NC) safeLane=pick(L);
       for(let i=0;i<3;i++){ const ln=L[i], t=ty[i];
-        if(t==='low'){ addLow(ln,z+5); if(!NC&&Math.random()<0.6) coinArc(ln,z+5); }
-        else if(t==='high'){ addHigh(ln,z+5); if(!NC&&Math.random()<0.5) coinLine(ln,z+1,6,0.5); }
-        else if(Math.random()<0.7) coinLine(ln,z,6); }
+        if(t==='low'){ addLow(ln,z+5); if(Math.random()<0.65) patArc(ln,z+5); }          // arc de saut au-dessus de la barrière basse
+        else if(t==='high') addHigh(ln,z+5);
+        else if(Math.random()<0.75) patLine(ln,z); }                                      // ligne droite sur voie libre
+      len=16;
       break; }
     case 'trains': {
       const cnt=Math.random()<0.3+0.45*df?2:1, tl=16+8*((Math.random()*2)|0);
-      for(let i=0;i<cnt;i++) addTrain(L[i],z,tl);
-      if(NC){
-        if(cnt===1){ coinLine(L[1],z+1,Math.min(9,(tl/1.7)|0)); if(df>0.3&&Math.random()<0.5) (Math.random()<0.5?addLow:addHigh)(L[2],z+tl*0.55); }
-        else if(df>0.3&&Math.random()<0.5) addLow(L[2],z+tl*0.55);
-      } else {
-        for(let i=cnt;i<3;i++){ const ln=L[i];
-          if(cnt===2||Math.random()<0.45+0.3*df){ const zb=z+tl*0.55; if(Math.random()<0.55){ addLow(ln,zb); coinArc(ln,zb); } else { addHigh(ln,zb); coinLine(ln,zb-4,5,0.5); } coinLine(ln,z,3); }
-          else coinLine(ln,z+2,8); }
-      }
-      len=tl; break; }
+      /* Diagonale de changement de voie : part de la voie d'un train et glisse vers la voie libre voisine */
+      const F=L[cnt]; let src=null, zt=z;
+      for(let i=0;i<cnt;i++) if(Math.abs(L[i]-F)===1) src=L[i];
+      if(NC) safeLane=L[2];
+      if(src!==null&&Math.random()<0.65&&patDiag(src,F,z)) zt=z+12.5;
+      for(let i=0;i<cnt;i++) addTrain(L[i],zt,tl);
+      for(let i=cnt;i<3;i++){ const ln=L[i];
+        if(cnt===2||Math.random()<0.4+0.3*df){ const zb=zt+tl*0.55; if(Math.random()<0.55){ addLow(ln,zb); patArc(ln,zb); } else addHigh(ln,zb); }
+        else patLine(ln,zt,5+((Math.random()*3)|0)); }                                    // ligne droite le long du train
+      len=zt-z+tl; break; }
     case 'ramp': {
       const a=L[0], b=a===0?pick([-1,1]):0, c=-a-b, tl=16+8*((Math.random()*2)|0), zt=z+RAMP_LEN;
       addRamp(a,z); addTrain(a,zt,tl);
-      if(!NC){ for(let i=0;i<4;i++){ const f=(i+0.5)/4; addCoin(a,TRAIN_H*f+0.85,z+RAMP_LEN*f); } coinLine(a,zt+1.5,Math.min(9,((tl-3)/1.7)|0),TRAIN_H+0.85); }
+      if(NC) safeLane=c;
+      patRoof(a,zt,tl);                                                                   // ligne de toit : 6 pièces à y = 3.6
       len=RAMP_LEN+tl;
-      if(Math.random()<0.55){ const z2=zt+tl-7; addTrain(b,z2,16); if(!NC) coinLine(b,z2+3,6,TRAIN_H+0.85); len=z2+16-z; if(Math.random()<0.5) addLow(b,z+6); else coinLine(b,z+2,5); }
-      else { coinLine(b,z+3,6); if(df>0.15) addHigh(b,zt+tl*0.6); }
+      if(Math.random()<0.55){ const z2=zt+tl-7; addTrain(b,z2,16); patLine(b,z2+3,5,TRAIN_H+0.6); len=z2+16-z; if(Math.random()<0.5){ addLow(b,z+6); patArc(b,z+6); } else patLine(b,z+1,5); }
+      else { patLine(b,z+3,5); if(df>0.15) addHigh(b,zt+tl*0.6); }
       const r=Math.random();
-      if(r<0.4){ addLow(c,zt+5); if(!NC) coinArc(c,zt+5); } else if(r<0.7&&df>0.2) addTrain(c,zt+3,16); else coinLine(c,z+4,8);
+      if(r<0.4){ addLow(c,zt+5); patArc(c,zt+5); } else if(r<0.7&&df>0.2&&!NC) addTrain(c,zt+3,16); else patLine(c,z+4);
       break; }
     case 'moving': {
       const a=L[0], b=L[1], c=L[2], tl=16; addTrain(a,z+30,tl,true);
-      if(NC){ (Math.random()<0.5?addLow:addHigh)(b,z+10); coinLine(c,z+3,7); }
-      else {
-        if(Math.random()<0.5){ addLow(b,z+10); coinArc(b,z+10); } else { addHigh(b,z+10); coinLine(b,z+6,5,0.5); }
-        coinLine(c,z+3,7); if(df>0.3){ addLow(c,z+28); coinArc(c,z+28); } else coinLine(c,z+22,6); coinLine(b,z+24,6); }
+      if(NC) safeLane=b;
+      if(Math.random()<0.5){ addLow(b,z+10); patArc(b,z+10); } else addHigh(b,z+10);
+      patLine(c,z+3,6);
+      if(df>0.3){ addLow(c,z+28); patArc(c,z+28); } else patLine(c,z+21,5);
+      patLine(b,z+22,5);
       len=30+tl; break; }
     case 'coins': {
-      if(NC&&df>0.25){ coinLine(L[0],z,5); coinLine(L[1],z,5); coinLine(L[1],z+22,5); coinLine(L[2],z+22,5); len=32; }   // murs de pièces
-      else { let ln=L[0]; for(let i=0;i<3;i++){ coinLine(ln,z+i*11,6); ln=ln===0?pick([-1,1]):0; } len=32; }
+      /* Motifs purs sur voie dégagée, entre deux voies voisines (en No Coin, la 3e voie reste sûre) */
+      const side=pick([-1,1]); if(NC) safeLane=side;
+      const pr=Math.random()<0.5?[0,-side]:[-side,0], v=Math.random();
+      if(v<0.4) len=patSlalom(pr[0],pr[1],z,5)+3;                                                                  // slalom zig-zag
+      else if(v<0.75){ patDiag(pr[0],pr[1],z); patLine(pr[1],z+12.5,5); patDiag(pr[1],pr[0],z+25); len=37; }       // diagonale, ligne, diagonale retour
+      else { patLine(pr[0],z,6); patDiag(pr[0],pr[1],z+15); patLine(pr[1],z+27.5,5); len=39; }                     // ligne, diagonale, ligne
       break; }
-    case 'bonus': addPickup(L[0],z+6); coinLine(L[0],z+9,5); coinLine(L[1],z,6); len=18; nextPowerD=z+260+Math.random()*200; break;
+    case 'bonus': addPickup(L[0],z+6); patLine(L[0],z+9,5); patLine(L[1],z,6); len=20; nextPowerD=z+260+Math.random()*200; break;
   }
   const gap=11+sp*0.75*(1.1-0.3*df);
   /* Drop méga rare : uniquement en mode normal, au milieu d'une zone dégagée */
   if(!NC&&!megaCoin.active&&n>=3&&Math.random()<MEGA_CHANCE) spawnMega(pick([-1,0,1]),z+len+gap*0.5);
-  genD=z+len+gap;
+  genD=z+len+gap; safeLane=null;
 }
 function generate(){ let guard=0; while(genD<pl.d+VIEW&&guard++<20) spawnPattern(); }
 function cleanup(){
@@ -927,7 +1302,11 @@ function moveLane(dir){
 function doJump(){ pl.vy=JUMP_V; pl.grounded=false; pl.coyote=0; pl.jumpBuf=0; pl.rolling=false; pl.rollT=0; pl.sq=-0.22; Snd.jump();
   for(let i=0;i<8;i++) spark(pl.x+rand(-0.3,0.3),pl.y+0.05,pl.d,rand(-2,2),rand(0.5,2.5),game.speed*0.6,0.35,0.8,0.9,1,4); }
 function jump(){ if(game.state!=='play') return; if(pl.grounded||pl.coyote>0) doJump(); else pl.jumpBuf=0.14; }
-function slide(){ if(game.state!=='play') return; pl.rolling=true; pl.rollT=ROLL_DUR; if(!pl.grounded) pl.vy=Math.min(pl.vy,-20); Snd.slide(); }
+function slide(){ if(game.state!=='play') return;
+  /* STRICT : ne modifie JAMAIS pl.lane ni pl.x — la glissade reste sur la voie courante */
+  pl.rolling=true; pl.rollT=ROLL_DUR;
+  if(!pl.grounded) pl.vy=-25;                                       // ramène vite au sol dans les airs
+  Snd.slide(); }
 function onLand(v){ pl.sq=clamp(-v/45,0.1,0.3); Snd.land(); if(pl.rolling) pl.rollT=ROLL_DUR;
   for(let i=0;i<8;i++) spark(pl.x+rand(-0.35,0.35),pl.y+0.05,pl.d,rand(-2.5,2.5),rand(0.5,2),game.speed*0.7,0.35,0.85,0.92,1,4);
   if(pl.jumpBuf>0) doJump(); }
@@ -1015,7 +1394,7 @@ function takeCoin(c){
 function takeGift(u){ pl.magnetMax=6+2*save.up.magnet; pl.magnetT=pl.magnetMax; Snd.power(); announce('AIMANT !'); burst(u.x,u.y,u.d,24,0xff5d68,7,0.6,true); }
 function takeMega(){
   megaCoin.active=false; megaObj.visible=false; megaLight.intensity=0;
-  save.infiniteUntil=Date.now()+INF_MS; persist();            // Pièces Infinies pendant 15 jours réels
+  save.infiniteUntil=Date.now()+INF_MS; persist(); saveProfileCloud();   // Pièces Infinies pendant 15 jours réels
   game.slowT=1.6; game.shake=0.8; flash('#ffffff',0.8); Snd.mega();
   for(let i=0;i<120;i++){ _c.setHSL(Math.random(),1,0.6); spark(pl.x,pl.y+1,pl.d,rand(-8,8),rand(0,10),game.speed+rand(-6,6),rand(0.6,1.4),_c.r,_c.g,_c.b,8); }
   if(navigator.vibrate) try{ navigator.vibrate([40,40,140]); }catch(e){}
@@ -1067,7 +1446,9 @@ function frame(now){
   }
   else if(st==='menu'){ pl.d+=8*dt; pl.runPh+=dt*10; pl.x+=(0-pl.x)*Math.min(1,dt*5); }
   if(st!=='pause'){
-    recycleChunks(); animatePlayer(dt); updateCamera(dt); updateSnow(dt); updateParticles(dt); updateCoinMesh(); updateMega(dt);
+    recycleChunks(); animatePlayer(dt);
+    if(cine.active) cineStep(dt); else updateCamera(dt);
+    updateSnow(dt); updateParticles(dt); updateCoinMesh(); updateMega(dt); updateAurora(game.rt); updateSanta(dt);
     for(const u of pickups){ u.mesh.rotation.y+=dt*2; u.mesh.position.y=u.y+Math.sin(game.rt*3+u.d)*0.08; }
     garT+=dt; const bl=(Math.sin(garT*5)+1)/2; MAT.garA.opacity=0.35+0.65*bl; MAT.garB.opacity=0.35+0.65*(1-bl);   // guirlandes qui clignotent
     MAT.glowHot.opacity=0.75+0.25*Math.sin(garT*14);
@@ -1094,7 +1475,7 @@ function updateHUD(){
 function announce(txt,cls){ const a=el.announce; a.textContent=txt; a.className=cls||''; void a.offsetWidth; a.classList.add('go'); }
 function flash(col,a){ if(RM) a*=0.35; el.flash.style.background=col; try{ el.flash.animate([{opacity:a},{opacity:0}],{duration:380,easing:'ease-out'}); }catch(e){} }
 function toast(msg){ const t=document.createElement('div'); t.className='toast'; t.textContent=msg; $('toasts').appendChild(t); setTimeout(()=>t.remove(),2400); }
-function showScreen(name){ ['menu','pause','over'].forEach(id=>$(id).classList.toggle('show',id===name)); }
+function showScreen(name){ ['menu','login','pause','over'].forEach(id=>$(id).classList.toggle('show',id===name)); }
 function infText(){ if(!infinite()) return ''; let s=Math.floor((save.infiniteUntil-Date.now())/1000); const d=Math.floor(s/86400); s-=d*86400; const h=Math.floor(s/3600); s-=h*3600; const m=Math.floor(s/60); s-=m*60; return '∞ PIÈCES INFINIES · '+d+'j '+String(h).padStart(2,'0')+'h '+String(m).padStart(2,'0')+'m '+String(s).padStart(2,'0')+'s'; }
 let wasInf=infinite();
 function refreshWallets(){
@@ -1110,6 +1491,8 @@ function refreshMenu(){
   const b=$('bNoCoin'); b.classList.toggle('on',game.noCoin); b.setAttribute('aria-pressed',game.noCoin?'true':'false'); $('ncState').textContent=game.noCoin?'ON':'OFF';
   $('bMute').textContent=save.mute?'🔇 Son coupé':'🔊 Son activé';
   const n=claimable(), dot=$('passDot'); dot.textContent=n; dot.classList.toggle('on',n>0);
+  syncHitboxBtn();
+  renderProfileHeader();
   refreshWallets();
 }
 
@@ -1154,11 +1537,11 @@ function renderShop(){
 }
 function shopAction(b){
   const p=b.dataset.act.split(':'), kind=p[0], id=p[1], inf=infinite();
-  if(kind==='eq'){ save.skin=id; applySkin(skinById(id)); persist(); Snd.click(); renderShop(); return; }
+  if(kind==='eq'){ save.skin=id; applySkin(skinById(id)); persist(); saveProfileCloud(); Snd.click(); renderShop(); return; }
   if(kind==='buy'){ const s=skinById(id), cost=inf?0:s.price; if(save.coins<cost){ Snd.deny(); toast('Pas assez de pièces !'); return; }
-    save.coins-=cost; save.skins.push(id); save.skin=id; applySkin(s); persist(); Snd.buy(); toast('✔ '+s.name+' débloqué !'); renderShop(); return; }
+    save.coins-=cost; save.skins.push(id); save.skin=id; applySkin(s); persist(); saveProfileCloud(); Snd.buy(); toast('✔ '+s.name+' débloqué !'); renderShop(); return; }
   if(kind==='up'){ const u=UPGRADES.find(x=>x.id===id), lv=save.up[id]; if(lv>=u.max) return; const cost=inf?0:u.costs[lv]; if(save.coins<cost){ Snd.deny(); toast('Pas assez de pièces !'); return; }
-    save.coins-=cost; save.up[id]=lv+1; persist(); Snd.buy(); renderShop(); }
+    save.coins-=cost; save.up[id]=lv+1; persist(); saveProfileCloud(); Snd.buy(); renderShop(); }
 }
 function rewardLabel(r){ if(r.t==='coins') return {i:'🪙',l:fmt(r.v)+' pièces'}; if(r.t==='mult') return {i:'✖️',l:'Multiplicateur permanent +'+r.v}; const s=skinById(r.id); return {i:s.galaxy?'🌌':'❄️',l:'Skin « '+s.name+' »'}; }
 function renderPass(){
@@ -1172,22 +1555,23 @@ function renderPass(){
 function claimTier(i,silent){
   if(save.bpClaimed.indexOf(i)>=0) return false; if(!(infinite()||tierOf(save.bpXp)>=i)) return false;
   const r=PASS[i-1]; if(r.t==='coins') save.coins+=r.v; else if(r.t==='mult') save.permMult+=r.v; else if(save.skins.indexOf(r.id)<0) save.skins.push(r.id);
-  save.bpClaimed.push(i); persist(); if(!silent){ Snd.claim(); toast('🎁 '+rewardLabel(r).l); } return true;
+  save.bpClaimed.push(i); persist(); saveProfileCloud(); if(!silent){ Snd.claim(); toast('🎁 '+rewardLabel(r).l); } return true;
 }
-function openModal(name){ ui.modal=name; $('shop').classList.toggle('show',name==='shop'); $('pass').classList.toggle('show',name==='pass'); Snd.click(); if(name==='shop') renderShop(); else renderPass(); }
-function closeModal(){ ui.modal=null; $('shop').classList.remove('show'); $('pass').classList.remove('show'); refreshMenu(); }
+function openModal(name){ ui.modal=name; $('shop').classList.toggle('show',name==='shop'); $('pass').classList.toggle('show',name==='pass'); $('patch').classList.toggle('show',name==='patch'); Snd.click(); if(name==='shop') renderShop(); else if(name==='pass') renderPass(); }
+function closeModal(){ ui.modal=null; $('shop').classList.remove('show'); $('pass').classList.remove('show'); $('patch').classList.remove('show'); refreshMenu(); }
 
 /* ---------- Déroulement d'une partie ---------- */
 function startGame(){
   Snd.init();                                                        // audio activé dès le premier clic sur « Jouer »
   if(!game.ready){ toast('Moteur 3D en cours de chargement…'); return; }
+  if(cine.active) endCinematic();                                       // interrompt la cinématique si elle tourne encore
   if(document.activeElement&&document.activeElement.blur) document.activeElement.blur();
   if(!game.settled) settle();
   closeModal(); showScreen(null); clearWorld(); resetPlayer(); resetChunks(); trail.hist.length=0;
   Object.assign(game,{state:'play',noCoin:!!save.noCoin,speed:SPEED0,dist:0,score:0,coins:0,time:0,shake:0,slowT:0,pat:0,dieT:0,combo:0,comboT:0,nextMile:500,lastKind:'',settled:false,result:null});
   genD=34; nextPowerD=100; CAM.x=0; CAM.fy=0;
   MAT.coin.color.setHex(game.noCoin?0xff4d5a:0xffd23f); MAT.coin.emissive.setHex(game.noCoin?0xa4161a:0xb8860b);   // pièces rouges = danger en No Coin
-  if(!game.noCoin) for(let i=0;i<8;i++) addCoin(0,0.85,9+i*1.7);
+  safeLane=null; if(!game.noCoin) patLine(0,9,7);
   generate();
   for(const k in hc) delete hc[k];
   el.hud.classList.add('show'); el.hud.classList.toggle('nc',game.noCoin); el.hMag.classList.remove('on');
@@ -1207,7 +1591,7 @@ function settle(){
     if(score>0){ const rec={s:score,d:dist,c:c,t:Date.now()}; save.scores.push(rec); save.scores.sort((a,b)=>b.s-a.s); save.scores=save.scores.slice(0,5); rank=save.scores.indexOf(rec); }
     save.bpXp=Math.min(XP_MAX,save.bpXp+xp); res={nc:false,score,dist,c,xp,isBest,rank};
   }
-  res.t0=t0; res.t1=tierOf(save.bpXp); res.xp0=xp0; persist(); return game.result=res;
+  res.t0=t0; res.t1=tierOf(save.bpXp); res.xp0=xp0; persist(); saveProfileCloud(); return game.result=res;
 }
 function scoresHTML(hl){ if(!save.scores.length) return ''; return '<table class="sc">'+save.scores.map((r,i)=>'<tr class="'+(i===hl?'me':'')+'"><td>'+(i+1)+'</td><td>'+fmt(r.s)+'</td><td>'+fmt(r.d)+' m</td><td><i class="coin"></i> '+r.c+'</td></tr>').join('')+'</table>'; }
 function showOver(){
@@ -1234,7 +1618,8 @@ function toMenu(){
 function toggleMute(){ save.mute=!save.mute; persist(); Snd.init(); Snd.setMute(save.mute); refreshMenu(); toast(save.mute?'Son coupé':'Son activé'); }
 function toggleNoCoin(){ save.noCoin=!save.noCoin; game.noCoin=save.noCoin; persist(); Snd.click(); refreshMenu(); toast(save.noCoin?'Mode No Coin ACTIVÉ — chrono uniquement, pièces mortelles':'Mode No Coin désactivé — mode normal'); }
 function setDebugVis(){ if(!game.ready) return; for(const o of obstacles){ if(o.mesh) for(const ch of o.mesh.children) if(ch.userData.dbg) ch.visible=game.debug; } if(!game.debug) plDbg.visible=false; }
-function toggleDebug(){ game.debug=!game.debug; setDebugVis(); toast('Mode debug hitbox : '+(game.debug?'ON (C = faire apparaître le Méga Drop)':'OFF')); }
+function syncHitboxBtn(){ const b=$('bHitbox'); if(!b) return; b.classList.toggle('on',game.debug); b.setAttribute('aria-pressed',game.debug?'true':'false'); $('hitState').textContent=game.debug?'ON':'OFF'; }
+function toggleDebug(){ game.debug=!game.debug; setDebugVis(); syncHitboxBtn(); toast('Affichage Hitbox : '+(game.debug?'ON — visualisation des boîtes de collision':'OFF')); }
 
 /* =====================================================================
    CORRECTION 1 (suite) : événements fiables — click + touchstart
@@ -1259,6 +1644,9 @@ bind($('bNoCoin'),toggleNoCoin);
 bind($('bShop'),()=>openModal('shop'));
 bind($('bPass'),()=>openModal('pass'));
 bind($('bMute'),toggleMute);
+bind($('bHitbox'),toggleDebug);
+bind($('bPatch'),()=>openModal('patch'));
+bind($('bPatchClose'),closeModal);
 bind($('bReset'),function(){
   const b=$('bReset'), now=Date.now();
   if(now-ui.resetArm<3500){ const mute=save.mute; save=defSave(); save.mute=mute; persist(); game.noCoin=false; ui.resetArm=0; b.textContent='Réinitialiser la sauvegarde'; applySkin(skinById(save.skin)); refreshMenu(); toast('Sauvegarde réinitialisée'); }
@@ -1269,6 +1657,8 @@ document.querySelectorAll('#shopTabs .tab').forEach(t=>bind(t,()=>{ ui.tab=t.dat
 bindList($('shopGrid'),shopAction);
 bindList($('tiers'),b=>{ claimTier(+b.dataset.act.split(':')[1]); renderPass(); });
 bind($('bClaimAll'),()=>{ let n=0; for(let i=1;i<=PASS.length;i++) if(claimTier(i,true)) n++; if(n){ Snd.claim(); toast('🎁 '+n+' récompense'+(n>1?'s':'')+' réclamée'+(n>1?'s':'')+' !'); } else { Snd.deny(); toast('Rien à réclamer pour le moment'); } renderPass(); });
+bind($('bSkip'),function(){ Snd.init(); Snd.resume(); endCinematic(); });
+bind($('bEnter'),function(){ Snd.init(); Snd.resume(); Snd.jingle(); speakFR('Bienvenue sur North Rush !'); $('bEnter').style.display='none'; setTimeout(endCinematic,1100); });
 bind($('bPause'),pauseGame); bind($('bResume'),resumeGame);
 bind($('bRestart'),startGame); bind($('bQuit'),toMenu);
 bind($('bAgain'),startGame);
@@ -1281,57 +1671,263 @@ bind($('oShop'),()=>openModal('shop')); bind($('oPass'),()=>openModal('pass')); 
    ===================================================================== */
 window.addEventListener('keydown',function(e){
   const k=(e.key||'').toLowerCase(), c=e.code||'';
+  /* Cinématique d'ouverture : Entrée / Espace / Échap / P passe la cinématique */
+  if(cine.active){
+    if(e.repeat) return;
+    if(k==='enter'||k===' '||c==='Space'||k==='escape'||k==='p'){ e.preventDefault(); endCinematic(); }
+    return;
+  }
+  if(e.repeat){                                                                          // ignore les répétitions automatiques
+    if(game.state==='play') e.preventDefault();
+    return;
+  }
+  const onBtn=document.activeElement&&document.activeElement.tagName==='BUTTON';
   let act=null;
-  if(k==='q'||k==='a'||k==='arrowleft'||c==='KeyA') act='left';
+  if(k==='q'||k==='a'||k==='arrowleft'||c==='KeyA') act='left';                           // strictement exclusif
   else if(k==='d'||k==='arrowright'||c==='KeyD') act='right';
   else if(k==='z'||k==='w'||k==='arrowup'||k===' '||k==='spacebar'||c==='KeyW'||c==='Space') act='jump';
   else if(k==='s'||k==='arrowdown'||c==='KeyS') act='slide';
-  const onBtn=document.activeElement&&document.activeElement.tagName==='BUTTON';
   if(game.state==='play'){
-    if(act){ e.preventDefault(); if(e.repeat) return;                      // pas de défilement de page
-      if(act==='left') moveLane(-1); else if(act==='right') moveLane(1); else if(act==='jump') jump(); else slide(); return; }
-    if(e.repeat) return;
-    if(k==='p'||k==='escape') pauseGame(); else if(k==='h') toggleDebug(); else if(k==='m') toggleMute();
-    else if(k==='c'&&game.debug&&!game.noCoin&&!megaCoin.active) spawnMega(pl.lane,pl.d+32);
-    return;
+    if(act){ e.preventDefault();                                                          // pas de défilement de page
+      if(act==='left') moveLane(-1);                                                       // if / else if exclusifs
+      else if(act==='right') moveLane(1);
+      else if(act==='jump') jump();
+      else slide();                                                                        // glissade : reste sur la voie courante, JAMAIS de changement de voie
+      return;
+    }
+    if(k==='p'||k==='escape'){ pauseGame(); return; }
+    if(k==='h'){ toggleDebug(); return; }
+    if(k==='m'){ toggleMute(); return; }
+    return; // plus AUCUN raccourci de triche : la visualisation des hitbox (H) n'est pas un cheat
   }
   if(act&&!ui.modal&&!(onBtn&&(k===' '||c==='Space'))) e.preventDefault();
-  if(e.repeat) return;
   if(k==='m'){ toggleMute(); return; }
   if(k==='h'){ toggleDebug(); return; }
   if(ui.modal){ if(k==='escape') closeModal(); return; }
   const go=(k==='enter'||k===' '||c==='Space');
   if(onBtn&&go) return;                                                    // le bouton focalisé gère lui-même Entrée/Espace
-  if(game.state==='menu'){ if(go) startGame(); }
-  else if(game.state==='over'){ if((k==='enter'||k==='r')&&performance.now()-ui.overAt>450) startGame(); else if(k==='escape') toMenu(); }
-  else if(game.state==='pause'){ if(k==='p'||k==='escape'||go) resumeGame(); else if(k==='r') startGame(); }
+  if(game.state==='menu'){ if(go) startGame(); return; }
+  if(game.state==='over'){ if((k==='enter'||k==='r')&&performance.now()-ui.overAt>450) startGame(); else if(k==='escape') toMenu(); return; }
+  if(game.state==='pause'){ if(k==='p'||k==='escape'||go) resumeGame(); else if(k==='r') startGame(); return; }
 });
 window.addEventListener('keyup',function(e){ if(game.state==='play'&&((e.key===' ')||e.code==='Space')) e.preventDefault(); });
 
-/* Swipe tactile (le canvas étant en pointer-events:none, on écoute la fenêtre) */
+/* Swipe tactile & souris (le canvas étant en pointer-events:none, on écoute la fenêtre)
+   touchend uniquement, seuil 35px, if/else if exclusifs — une glissade ne change JAMAIS de voie */
 let sw=null;
-function swipeMove(x,y){
-  if(!sw) return; const dx=x-sw.x, dy=y-sw.y, th=Math.max(22,Math.min(window.innerWidth,window.innerHeight)*0.045);
-  if(Math.abs(dx)>th||Math.abs(dy)>th){ if(Math.abs(dx)>Math.abs(dy)) moveLane(dx>0?1:-1); else if(dy<0) jump(); else slide(); sw.x=x; sw.y=y; }
+function swipeHandle(sx,sy,x,y){
+  const dx=x-sx, dy=y-sy, adx=Math.abs(dx), ady=Math.abs(dy);
+  if(Math.max(adx,ady)<35) return;                                          // seuil de 35px
+  if(adx>ady){ if(dx>0) moveLane(1); else moveLane(-1); }                   // gauche/droite : changement de voie
+  else if(dy<0) jump();                                                     // haut : saut
+  else slide();                                                             // bas : glissade (voie inchangée)
 }
 window.addEventListener('touchstart',function(e){ if(game.state!=='play') return; if(e.target&&e.target.closest&&e.target.closest('button')) return; const t=e.changedTouches[0]; sw={id:t.identifier,x:t.clientX,y:t.clientY}; },{passive:true});
-window.addEventListener('touchmove',function(e){ if(game.state==='play'&&e.cancelable) e.preventDefault(); if(!sw) return; for(let i=0;i<e.changedTouches.length;i++){ const t=e.changedTouches[i]; if(t.identifier===sw.id) swipeMove(t.clientX,t.clientY); } },{passive:false});
-window.addEventListener('touchend',function(e){ if(!sw) return; for(let i=0;i<e.changedTouches.length;i++) if(e.changedTouches[i].identifier===sw.id) sw=null; },{passive:true});
+window.addEventListener('touchmove',function(e){ if(game.state==='play'&&e.cancelable) e.preventDefault(); },{passive:false});
+window.addEventListener('touchend',function(e){ if(game.state!=='play'||!sw) return;
+  for(let i=0;i<e.changedTouches.length;i++){ const t=e.changedTouches[i]; if(t.identifier!==sw.id) continue;
+    swipeHandle(sw.x,sw.y,t.clientX,t.clientY); sw=null; break; } },{passive:true});
 window.addEventListener('touchcancel',function(){ sw=null; },{passive:true});
-/* Glisser à la souris (bonus desktop) */
 window.addEventListener('mousedown',function(e){ if(game.state!=='play'||IS_TOUCH&&!e.isTrusted) return; if(e.target&&e.target.closest&&e.target.closest('button')) return; sw={id:'m',x:e.clientX,y:e.clientY}; });
-window.addEventListener('mousemove',function(e){ if(sw&&sw.id==='m') swipeMove(e.clientX,e.clientY); });
-window.addEventListener('mouseup',function(){ if(sw&&sw.id==='m') sw=null; });
+window.addEventListener('mouseup',function(e){ if(!sw||sw.id!=='m') return; swipeHandle(sw.x,sw.y,e.clientX,e.clientY); sw=null; });
 document.addEventListener('visibilitychange',function(){ if(document.hidden) pauseGame(); });
 window.addEventListener('blur',pauseGame);
 
+/* =====================================================================
+   FIREBASE — Authentication + Firestore (connexion obligatoire)
+   ===================================================================== */
+const firebaseConfig={
+  apiKey:"AIzaSyCYEjhlOTuXicI5qlitkGUAkw1BtIkDMCs",
+  authDomain:"north-rush-6c8d2.firebaseapp.com",
+  projectId:"north-rush-6c8d2",
+  storageBucket:"north-rush-6c8d2.firebasestorage.app",
+  messagingSenderId:"586398420425",
+  appId:"1:586398420425:web:a2f1d0e8b0dd11d8fe2c18",
+  measurementId:"G-G0XJC8K0VV"
+};
+const firebaseState={user:null,ready:false,failed:false};
+const fb={user:null,uid:null,pseudo:'',grade:'Joueur',mimineBonusApplied:false};
+let authLib=null, db=null, cineStarted=false, loggingIn=false;
+
+function showLoginError(msg){ const m=$('loginMsg'); if(m) m.textContent=msg||''; }
+function setBusy(on){ const ps=[$('bSignIn'),$('bSignUp')]; ps.forEach(b=>{ if(!b) return; b.disabled=!!on; b.style.opacity=on?'.55':'1'; b.style.pointerEvents=on?'none':'auto'; }); }
+function pseudoFromInput(){ const p=($('inPseudo').value||'').trim(); return p.toLowerCase(); }
+function validatePseudo(p){ return /^[a-z0-9_-]{3,20}$/.test(p); }
+function computeGrade(pseudo){
+  const key=String(pseudo||'').toLowerCase().trim();
+  if(key==='nirrox'||key==='plarx') return 'Admin';
+  if(key==='mimine') return 'Admin / Développeur';
+  return 'Joueur';
+}
+function gradeBadgeClass(g){
+  if(g==='Admin') return 'g-admin';
+  if(g==='Admin / Développeur') return 'g-dev';
+  return 'g-joueur';
+}
+function renderProfileHeader(){
+  const bar=$('profileBar'), ps=$('pPseudo'), gr=$('pGrade');
+  if(!bar) return;
+  if(!firebaseState.user){ bar.style.display='none'; return; }
+  bar.style.display='flex';
+  ps.textContent=fb.pseudo||'Joueur';
+  gr.textContent='['+fb.grade.toUpperCase()+']';
+  gr.className='grade '+gradeBadgeClass(fb.grade);
+}
+function mapAuthError(err){
+  const code=err&&err.code?String(err.code):'';
+  if(code.indexOf('user-not-found')===0||code.indexOf('wrong-password')===0||code.indexOf('invalid-credential')===0||code.indexOf('invalid-email')===0) return 'Pseudo ou mot de passe incorrect';
+  if(code==='auth/email-already-in-use') return 'Ce pseudo est déjà pris';
+  if(code==='auth/weak-password') return 'Mot de passe trop faible (6 caractères minimum)';
+  if(code==='auth/too-many-requests') return 'Trop de tentatives. Réessaie plus tard.';
+  if(code==='auth/network-request-failed') return 'Connexion Internet indisponible — réessaie.';
+  if(code==='auth/user-disabled') return 'Ce compte a été désactivé';
+  if(code==='auth/requires-recent-login') return 'Sécurité requise — reconnecte-toi';
+  return 'Connexion impossible — réessaie.';
+}
+
+/* Sauvegarde Cloud de toutes les données du joueur */
+function saveProfileCloud(){
+  const uid=firebaseState.user&&firebaseState.user.uid;
+  if(!(uid&&db)) return Promise.resolve(false);
+  const data={pseudo:fb.pseudo||'',grade:fb.grade||'Joueur',coins:save.coins,bestScore:save.best,bestNoCoinMs:save.bestTime,xp:save.bpXp,unlockedSkins:save.skins.slice(0,50),equippedSkin:save.skin,infiniteUntil:save.infiniteUntil};
+  if(fb.mimineBonusApplied) data.mimineBonusApplied=true;
+  return db.collection('users').doc(uid).set(data,{merge:true}).then(()=>true).catch(e=>{ console.warn('Cloud sync:',e); return false; });
+}
+
+/* Attribution automatique des grades + Mimine (15 jours de pièces infinies) */
+async function ensureUserProfile(user){
+  const pseudo=String(user.displayName||'').trim();
+  if(!validatePseudo(pseudo)) return {ok:false,error:'Profil introuvable — connecte-toi en utilisant ton pseudo initial.'};
+  const grade=computeGrade(pseudo);
+  const ref=db.collection('users').doc(user.uid);
+  const snap=await ref.get();
+  const existed=snap.exists;
+  const beforeApplied=existed&&snap.data().mimineBonusApplied===true;
+  const isMimine=pseudo.toLowerCase()==='mimine';
+  let data=existed?Object.assign({},snap.data()):null;
+  if(!existed){
+    data={pseudo:pseudo,grade:grade,coins:save.coins,bestScore:save.best,bestNoCoinMs:save.bestTime,xp:save.bpXp,
+      unlockedSkins:save.skins.slice(),equippedSkin:save.skin,infiniteUntil:save.infiniteUntil};
+  }
+  data.pseudo=pseudo; data.grade=grade;
+  if(isMimine&&!beforeApplied){ data.infiniteUntil=Date.now()+INF_MS; data.mimineBonusApplied=true; }
+  if(!existed) await ref.set(data);
+  else await ref.set({pseudo:pseudo,grade:grade,infiniteUntil:data.infiniteUntil,mimineBonusApplied:data.mimineBonusApplied===true},{merge:true});
+  save.pseudo=pseudo; save.grade=grade;
+  if(typeof data.coins==='number') save.coins=data.coins;
+  if(typeof data.bestScore==='number') save.best=data.bestScore;
+  if(typeof data.bestNoCoinMs==='number') save.bestTime=data.bestNoCoinMs;
+  if(typeof data.xp==='number') save.bpXp=Math.min(Math.max(0,data.xp),XP_MAX);
+  if(Array.isArray(data.unlockedSkins)&&data.unlockedSkins.length){ const valid=data.unlockedSkins.filter(function(id){ return !!skinById(id); }); if(valid.length) save.skins=valid; }
+  if(!save.skins.length) save.skins=['elf'];
+  if(data.equippedSkin && save.skins.indexOf(data.equippedSkin)>=0) save.skin=data.equippedSkin;
+  if(typeof data.infiniteUntil==='number') save.infiniteUntil=data.infiniteUntil;
+  const mimineApplied=isMimine&&!beforeApplied;
+  fb.pseudo=pseudo; fb.grade=grade; fb.uid=user.uid;
+  fb.mimineBonusApplied=isMimine&&(beforeApplied||mimineApplied);
+  return {ok:true,pseudo:pseudo,grade:grade,mimineApplied:mimineApplied};
+}
+
+async function onAuthSuccess(user){
+  if(!user) return null;
+  var r=await ensureUserProfile(user);
+  if(!r.ok) return r;
+  firebaseState.user=user; fb.user=user;
+  applySkin(skinById(save.skin));
+  persist();
+  renderProfileHeader(); refreshMenu();
+  if(r.mimineApplied) toast('⚡ PIÈCES INFINIES DÉBLOQUÉES — 15 JOURS');
+  showScreen(null);
+  if(!cineStarted){ cineStarted=true; if(game.ready) startCinematic(); }
+  else showScreen('menu');
+  return r;
+}
+
+async function authAction(mode){
+  if(loggingIn) return;
+  var pseudo=pseudoFromInput(), pw=($('inPassword').value||'');
+  showLoginError('');
+  if(!validatePseudo(pseudo)){ showLoginError('Pseudo invalide — 3 à 20 caractères (lettres, chiffres, - et _)'); return; }
+  if(pw.length<6){ showLoginError('Mot de passe trop faible (6 caractères minimum)'); return; }
+  if(!authLib||!db){ showLoginError('Chargement des services Firebase…'); return; }
+  Snd.init(); Snd.resume();
+  loggingIn=true; setBusy(true);
+  var email=pseudo+'@northrush.game';
+  try{
+    if(mode==='signin'){
+      await authLib.signInWithEmailAndPassword(email,pw);  // l'listener onAuthStateChanged ouvre le profil
+    } else {
+      var cred=await authLib.createUserWithEmailAndPassword(email,pw);
+      if(cred.user&&cred.user.updateProfile) await cred.user.updateProfile({displayName:pseudo}).catch(function(){});
+    }
+  }catch(err){
+    showLoginError(mapAuthError(err));
+  }finally{
+    loggingIn=false; setBusy(false);
+  }
+}
+
+var loggingOut=false, lastHandledUser=null;
+
+async function logout(){
+  if(loggingOut) return; loggingOut=true; setBusy(true);
+  try{
+    if(ui.modal) closeModal();
+    if(game.state!=='menu' && game.state!=='over') toMenu();
+    await saveProfileCloud();
+    Snd.stopMusic();
+    if(authLib) await authLib.signOut();
+  }catch(e){ console.warn('Déconnexion:',e); }
+  firebaseState.user=null; fb.user=null; fb.uid=null; fb.mimineBonusApplied=false;
+  lastHandledUser=null;
+  save.pseudo=''; save.grade='Joueur';
+  el.hud.classList.remove('show');
+  $('inPassword').value='';
+  $('loginMsg').textContent='';
+  renderProfileHeader();
+  showScreen('login');
+  refreshMenu();
+  loggingOut=false; setBusy(false);
+}
+
+function initFirebase(){
+  if(window.__firebaseStarted) return;
+  window.__firebaseStarted=true;
+  try{
+    if(!window.firebase||!firebase.app) throw new Error('SDK Firebase indisponible (app-compat manquant)');
+    if(!firebase.apps||!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+    authLib=firebase.auth();
+    db=firebase.firestore();
+    try{ db.settings({ignoreUndefinedProperties:true}); }catch(e){}
+  }catch(err){
+    console.error('Firebase non initialisé:',err);
+    firebaseState.failed=true;
+    showLoginError('Connexion Firebase indisponible — vérifie ta connexion Internet et recharge la page.');
+    return;
+  }
+  firebaseState.ready=true;
+  authLib.onAuthStateChanged(function(user){
+    if(!user) return;
+    if(lastHandledUser===user.uid) return;                 // dédoublonne (onAuthSuccess self-call)
+    lastHandledUser=user.uid;
+    onAuthSuccess(user).catch(function(e){ console.error(e); });
+  });
+  bind($('bSignIn'),function(){ authAction('signin'); });
+  bind($('bSignUp'),function(){ authAction('signup'); });
+  bind($('bLogout'),function(){ logout(); });
+  $('loginForm').addEventListener('submit',function(e){ e.preventDefault(); authAction('signin'); });
+  refreshMenu();
+}
+
 /* ---------- Démarrage ---------- */
 refreshMenu();
+showScreen('login');                                              // connexion obligatoire dès le chargement
 window.__startNorthRush=function(){
   try{ if(!window.THREE) throw new Error('THREE manquant'); initEngine(); }
-  catch(err){ console.error(err); $('loadMsg').textContent='⚠ Impossible de démarrer le moteur 3D (WebGL ou connexion indisponible).'; }
+  catch(err){ console.error(err); var b=$('boot'); if(b) b.style.display='none'; showLoginError('Le moteur 3D n\'a pas pu se charger — vérifie ta connexion puis recharge la page.'); }
 };
-window.__northRushFail=function(){ $('loadMsg').textContent='⚠ Three.js n\'a pas pu être chargé — vérifie ta connexion Internet puis recharge la page.'; };
+window.__northRushFail=function(){ var b=$('boot'); if(b) b.style.display='none'; showLoginError('Three.js n\'a pas pu être chargé — vérifie ta connexion Internet puis recharge la page.'); };
+window.__initFirebase=function(){ initFirebase(); };
 })();
 </script>
 
@@ -1347,6 +1943,22 @@ window.__northRushFail=function(){ $('loadMsg').textContent='⚠ Three.js n\'a p
     document.head.appendChild(s);
   }
   load(0);
+})();
+</script>
+<script>
+/* Firebase compat : Authentication + Firestore (CDN) */
+(function(){
+  var urls=[
+    'https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js',
+    'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js',
+    'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js'
+  ];
+  var pending=urls.length;
+  function done(){ pending--; if(pending<=0){ try{ window.__initFirebase && window.__initFirebase(); }catch(e){} } }
+  urls.forEach(function(u){
+    var s=document.createElement('script'); s.src=u; s.onload=done; s.onerror=done;
+    document.head.appendChild(s);
+  });
 })();
 </script>
 </body>
