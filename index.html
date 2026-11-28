@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0b192c">
 <title>NORTH RUSH — Endless Runner de Noël</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 <style>
 :root{
   --night:#0b192c; --panel:#12294a; --panel2:#1b3a66; --red:#e63946; --red2:#a4161a; --gold:#ffd23f; --gold2:#b8860b;
@@ -13,7 +14,7 @@
   --fb: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--night);color:var(--snow);font-family:var(--fb);user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--night);color:var(--snow);font-family:var(--fb);line-height:normal;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
 
 /* ===== CORRECTION 1 : le canvas ne capte JAMAIS les clics ===== */
 #game{position:fixed;top:0;left:0;z-index:1;pointer-events:none;display:block}
@@ -250,12 +251,72 @@ table.sc td{border-bottom:1px solid rgba(150,205,255,.16)}
 
 /* ============================ PROFIL / BADGES ============================ */
 .profile{display:flex;align-items:center;gap:10px;width:100%;max-width:420px;background:rgba(8,19,36,.55);backdrop-filter:blur(12px) saturate(1.3);-webkit-backdrop-filter:blur(12px) saturate(1.3);border:2px solid rgba(150,205,255,.32);border-radius:999px;padding:8px 10px 8px 18px;box-shadow:0 0 20px rgba(90,169,255,.16),inset 0 1px 0 rgba(255,255,255,.14);justify-content:space-between;margin-bottom:2px}
-.profile .p-pseudo{font-family:var(--ft);font-style:italic;font-size:clamp(18px,4.6vmin,26px);letter-spacing:.02em;color:#fff;text-shadow:0 2px 0 rgba(15,40,70,.6);flex:1;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.grade{font-family:var(--ft);font-size:14px;letter-spacing:.05em;padding:5px 12px;border-radius:999px;border:2px solid;white-space:nowrap}
+.profile .p-pseudo{font-family:var(--ft);font-style:italic;font-size:clamp(18px,4.6vmin,26px);letter-spacing:.02em;color:#fff;text-shadow:0 2px 0 rgba(15,40,70,.6);flex:1 0 auto;text-align:left;white-space:nowrap;overflow:visible}
+.grade{font-family:var(--ft);font-size:14px;letter-spacing:.05em;padding:5px 12px;border-radius:999px;border:2px solid;white-space:nowrap;overflow:visible;flex-shrink:0}
 .g-admin{background:linear-gradient(135deg,#e63946,#8a0d15);border-color:#ffd23f;color:#ffe9a8;box-shadow:0 0 18px rgba(255,210,63,.42);text-shadow:0 1px 0 #3a0b00}
 .g-dev{background:linear-gradient(135deg,#1a0b2e,#0a2740);border-color:#a45bff;color:#22e6ff;box-shadow:0 0 20px rgba(164,91,255,.8),0 0 12px rgba(34,230,255,.5);text-shadow:0 0 12px rgba(34,230,255,.9)}
 .g-joueur{background:linear-gradient(135deg,#0c2740,#1b5f8a);border-color:#7fd6ff;color:#e6f8ff;box-shadow:0 0 14px rgba(127,214,255,.4)}
-.profile #bLogout{font-size:13px;min-height:42px;padding:8px 14px;border-radius:12px}
+.profile #bLogout{font-size:13px;min-height:42px;padding:8px 14px;border-radius:12px;white-space:nowrap;overflow:visible;flex-shrink:0}
+
+/* Keep the existing home screen compact without changing other menus. */
+#menu{height:100vh;height:100dvh;overflow:hidden;flex-direction:column;justify-content:center;align-items:center;padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+#menu.show{display:flex}
+#menu > .wrap{margin:0;width:100%;max-width:540px;gap:clamp(3px,.75vh,8px);flex-shrink:0}
+#menu .profile{max-width:100%;margin:0;padding:4px 10px;gap:6px;flex-wrap:wrap}
+#menu .profile .p-pseudo{font-size:clamp(16px,3.5vmin,24px)}
+#menu .profile #bLogout{min-height:34px;padding:5px 10px;line-height:1.15}
+#menu .logo{margin:0;line-height:.84}
+#menu .logo span{font-size:clamp(34px,min(10vh,17vw),88px)}
+#menu .tagline{font-size:clamp(10px,1.8vh,13px);line-height:1.2}
+#menu .records{gap:clamp(4px,.8vh,8px)}
+#menu .records .wallet{padding:3px 9px;font-size:clamp(14px,2.4vh,19px);line-height:1.1}
+#menu #mInf{max-width:100%;padding:4px 10px;font-size:clamp(10px,1.8vh,12px);line-height:1.15}
+#menu #loadMsg{min-height:0;font-size:12px;line-height:1.2}
+#menu #loadMsg:empty{display:none}
+#menu .btn{min-height:clamp(38px,6vh,46px);padding:5px 12px;font-size:clamp(14px,2.6vh,18px);line-height:1.1}
+#menu #bPlay{min-height:clamp(44px,7.5vh,60px);padding:7px 28px;font-size:clamp(25px,5.2vh,38px);line-height:1}
+#menu .btn.toggle b{min-width:48px;padding:3px 8px}
+#menu .row{gap:6px;flex-wrap:nowrap}
+#menu .row .btn{flex:1 1 0;min-width:0;padding-inline:6px}
+#menu .row .btn.ghost{font-size:clamp(11px,2vh,13px);line-height:1.15}
+#menu .help{max-width:540px;font-size:clamp(9.5px,1.8vh,11.5px);line-height:1.3}
+#menu .help kbd{padding:1px 3px}
+
+@media (max-width:460px){
+  #menu .profile{gap:4px;padding:4px 6px}
+  #menu .profile .p-pseudo{font-size:clamp(12px,4vw,18px)}
+  #menu .profile .grade{font-size:clamp(10px,2.8vw,12px);letter-spacing:0;padding:4px 6px}
+  #menu .profile #bLogout{min-height:30px;padding:5px 6px;font-size:11px}
+  #menu .row .btn{font-size:clamp(12px,3.5vw,16px)}
+  #menu .row .btn.ghost{font-size:clamp(10px,2.8vw,12px)}
+}
+@media (max-height:520px){
+  #menu{padding-block:max(6px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-bottom))}
+  #menu > .wrap{gap:3px}
+  #menu .logo span{font-size:clamp(30px,min(8vh,15vw),60px)}
+  #menu .profile{padding-block:2px}
+  #menu .profile #bLogout{min-height:28px;padding-block:3px}
+  #menu .btn{min-height:32px;padding-block:4px}
+  #menu #bPlay{min-height:38px;padding-block:4px;font-size:clamp(23px,5.2vh,30px)}
+  #menu .records .wallet{padding-block:2px}
+  #menu .help{font-size:9.5px;line-height:1.2}
+}
+/* On short, wide displays, keep every home action in view in two columns. */
+@media (max-height:500px) and (min-width:480px){
+  #menu > .wrap{display:grid;max-width:800px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"profile profile" "logo play" "tagline nocoin" "records shop" "infinite utilities" "loading hitbox" "help help";column-gap:16px;justify-items:center;align-items:center}
+  #menu .profile{grid-area:profile}
+  #menu .logo{grid-area:logo}
+  #menu .tagline{grid-area:tagline}
+  #menu .records{grid-area:records}
+  #menu #mInf{grid-area:infinite}
+  #menu #loadMsg{grid-area:loading}
+  #menu #bPlay{grid-area:play;width:100%;min-width:0;max-width:340px}
+  #menu #bNoCoin{grid-area:nocoin}
+  #menu .menu-primary{grid-area:shop}
+  #menu .menu-utilities{grid-area:utilities}
+  #menu #bHitbox{grid-area:hitbox}
+  #menu .help{grid-area:help}
+}
 </style>
 </head>
 <body>
@@ -302,11 +363,11 @@ table.sc td{border-bottom:1px solid rgba(150,205,255,.16)}
       <div id="loadMsg">Chargement du moteur 3D…</div>
       <button id="bPlay" class="btn big primary">▶ JOUER</button>
       <button id="bNoCoin" class="btn toggle" aria-pressed="false"><span>🚫🪙 MODE NO COIN <small style="font-family:var(--fb);font-weight:700;text-transform:none;opacity:.75">· 100% chrono</small></span><b id="ncState">OFF</b></button>
-      <div class="row">
+      <div class="row menu-primary">
         <button id="bShop" class="btn">🎁 BOUTIQUE</button>
         <button id="bPass" class="btn gold">🎖 PASSE DE COMBAT <span class="dot" id="passDot"></span></button>
       </div>
-      <div class="row">
+      <div class="row menu-utilities">
         <button id="bMute" class="btn ghost">🔊 Son activé</button>
         <button id="bPatch" class="btn ghost">📜 Mises à jour</button>
         <button id="bReset" class="btn ghost">Réinitialiser la sauvegarde</button>
@@ -1771,7 +1832,8 @@ function renderProfileHeader(){
   if(!bar) return;
   if(!fb.pseudo){ bar.style.display='none'; return; }
   bar.style.display='flex';
-  ps.textContent=fb.pseudo;
+  const key=String(fb.pseudo).trim().toLowerCase();
+  ps.textContent=key==='nirrox'?'Nirrox':key==='plarx'?'Plarx':key==='mimine'?'Mimine':fb.pseudo;
   gr.textContent='['+fb.grade.toUpperCase()+']';
   gr.className='grade '+gradeBadgeClass(fb.grade);
 }
